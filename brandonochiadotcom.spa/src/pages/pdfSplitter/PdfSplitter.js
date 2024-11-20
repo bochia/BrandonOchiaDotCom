@@ -8,6 +8,7 @@ function PdfSplitter({ selectedOption, fileRef, inputRangeOrInterval, selectChan
     let inputPlaceholderText;
     let inputHtml;
 
+    // TODO: Move this logic out of this class.
     if (selectedOption) {
         if (selectedOption === "1") {
             // range option
