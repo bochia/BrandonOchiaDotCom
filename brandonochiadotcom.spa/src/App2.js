@@ -102,7 +102,7 @@ function App2() {
   return (
     <div className="portfolio">
       <header className="site-header">
-        <a className="brand" href="#home" onClick={() => navigate("home")}>PS</a>
+        <a className="brand" href="#home" onClick={() => navigate("home")}>BO</a>
         <nav className="nav-pill" aria-label="Main navigation">
           {["Home", "About", "Career", "Projects", "Contact"].map((item) => {
             const id = item.toLowerCase();
@@ -127,7 +127,7 @@ function App2() {
               <span className="status-dot" />
               <span>jamming interstellar loops</span>
             </div>
-            <h1>Building Scalable Applications and Robust Architectures for a Connected World</h1>
+            <h1>Building Robust and Scalable Solutions for Dependable Outcomes</h1>
             <button className="scroll-button" onClick={() => navigate("about")}>
               Scroll down <span aria-hidden="true">↓</span>
             </button>
