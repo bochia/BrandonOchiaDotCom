@@ -21,8 +21,8 @@ const technologies = [
   { name: "JavaScript", icon: "js", type: "Frontend", detail: "Programming Language" },
   { name: "Sassy CSS", icon: "sass", type: "Frontend", detail: "User Interface" },
   { name: "Tailwind CSS", icon: "tailwindcss", type: "Frontend", detail: "User Interface" },
-  { name: "MS SQL", icon: "sqldeveloper", type: "Databases & Tools", detail: "Relational Database" },
-  { name: "PostgreSQL", icon: "postgresql", type: "Databases & Tools", detail: "Relational Database" },
+  { name: "MS SQL", icon: "sqldeveloper", type: "Databases", detail: "Relational Database" },
+  { name: "PostgreSQL", icon: "postgresql", type: "Databases", detail: "Relational Database" },
   { name: "Azure", icon: "azure", type: "Cloud & DevOps", detail: "Cloud Provider" },
   { name: "AWS", icon: "aws", type: "Cloud & DevOps", detail: "Cloud Provider" },
   { name: "Terraform", icon: "terraform", type: "Cloud & DevOps", detail: "Infrastructure as Code" },
@@ -71,7 +71,7 @@ const projects = [
   },
 ];
 
-const filters = ["All", "Frontend", "Backend", "Cloud & DevOps", "Databases & Tools"];
+const filters = ["All", "Frontend", "Backend", "Cloud & DevOps", "Databases", "AI"];
 const projectFilters = ["All", "Java", "Python", "Cloud", "AI / ML"];
 
 function SectionHeading({ eyebrow, children, description }) {
