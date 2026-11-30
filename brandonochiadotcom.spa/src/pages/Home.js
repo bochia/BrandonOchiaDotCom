@@ -4,11 +4,13 @@ import SkillTile from '../components/SkillTile';
 import ProjectTile from '../components/ProjectTile';
 import ResumeTile from '../components/ResumeTile';
 import AboutMeSection from '../components/AboutSection';
+import { DevSkills } from '../components/devSkills/DevSkills';
 
 //TODO: Update this to a function component like you have done for PdfSplitter.
 export class Home extends Component {
     static displayName = Home.name;
     backgroundColor = 'grayBackground';
+    
 
     componentDidMount() {
 
@@ -52,7 +54,7 @@ export class Home extends Component {
                             <p id="myDescriptors" className="visible-lg-inline typed-cursor h4 d-inline"></p><br /><br />
                         </div>
                         <div className="headingBox-2 align-self-center">
-                            {/*<img className="circleImage floatRight headshotPic" src={buildImageUrl('myHeadshot.jpg')} alt="Headshot" />*/}
+                            {/* <img className="circleImage floatRight headshotPic" src={buildImageUrl('myHeadshot.jpg')} alt="Headshot" /> */}
                         </div>
                     </div>
 
@@ -101,15 +103,8 @@ export class Home extends Component {
                     <div className="mh-10 mt-4 gradientText">
                         <h1>Skills    &amp;    Technologies</h1>
                     </div>
-                    <div className="d-flex flex-row flex-wrap justify-content-center mh-90">
-                        <SkillTile text="Web API" imageNameWithExtension="aspNetCoreLogo.png" width={10} />
-                        <SkillTile text="Azure" imageNameWithExtension="azureLogo.png" width={15} />
-                        <SkillTile text="SQL" imageNameWithExtension="microsoftSqlServerIcon.png" width={10} />
-                        <SkillTile text="Entity Framework Core" imageNameWithExtension="entityFrameworkIcon.png" width={20} />
-                        <SkillTile text="React.js" imageNameWithExtension ="reactLogo.png" width={10} />
-                        <SkillTile text="Visual Studio" imageNameWithExtension="visualStudioLogo.png" width={20} />
-                        <SkillTile text="Unit Testing" imageNameWithExtension="unitTestingIcon.png" width={10} />
-                    </div>
+                    <br />
+                    <DevSkills/>
                     <br /><br />
                 </div>
 
