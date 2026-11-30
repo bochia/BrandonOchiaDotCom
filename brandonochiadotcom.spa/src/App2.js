@@ -191,7 +191,7 @@ function App2() {
 
         <section id="toolkit" className="toolkit-section section-anchor">
           <div className="toolkit-intro">
-            <SectionHeading description="Explore the robust technologies and cutting-edge tools that empower me to build innovative, high-impact digital experiences.">
+            <SectionHeading description="A collection of the languages, frameworks, and technologies I work with to build impactful solutions.">
               My Toolkit
             </SectionHeading>
             <div className="filter-row" aria-label="Technology filters">
