@@ -48,7 +48,7 @@ const projects = [
   {
     name: "PDFTools.SplitMerge",
     category: "CSharp",
-    description: "The PDFTools.SplitMerge is a nuget package that provides classes that allow for splitting/merging PDFs. It's flexible and allows for processing PDFs in memory or by using file storage, whichever you prefer. On this the github page you will find real code examples of how to use its classes.",
+    description: "The PDFTools.SplitMerge is a nuget package that provides classes that allow for splitting/merging PDFs. It's flexible and allows for processing PDFs in memory or by using file storage, whichever you prefer. On the github page you will find real code examples of how to use its classes.",
     image: "/images/pdfIcon.png",
     tags: ["C#", ".NET", "Backend", "Nuget", "PDF"],
   },
