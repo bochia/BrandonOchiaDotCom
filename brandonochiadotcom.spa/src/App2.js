@@ -123,7 +123,7 @@ function App2() {
         <section id="home" className="hero section-anchor">
           <div className="hero-copy">
             <div className="status-line">
-              <span className="avatar-mini">PS</span>
+              <span className="avatar-mini">BO</span>
               <span className="status-dot" />
               <span>jamming interstellar loops</span>
             </div>
