@@ -7,26 +7,28 @@ import StackIcon from "tech-stack-icons";
 
 
 //TODO: Make an enum for the type. 
+//TODO: Tech stack icons doesnt have an icon of MS SQL. Need to add one
 const technologies = [
+  { name: "C#", icon: "c#", type: "Backend", detail: "Programming Language" },
+  { name: ".NET", icon: "net", type: "Backend", detail: "Web Framework" },
   { name: "React", icon: "react", type: "Frontend", detail: "Web Framework" },
-  { name: "NextJS", icon: "nextjs", type: "Frontend", detail: "React Framework" },
+  { name: "ExpressJS", icon: "expressjs", type: "Backend", detail: "Nodes.js Framework" },
   { name: "TypeScript", icon: "typescript", type: "Frontend", detail: "JavaScript Superset" },
-  { name: "JavaScript", icon: "javascript", type: "Frontend", detail: "Interaction" },
+  { name: "JavaScript", icon: "js", type: "Frontend", detail: "Programming Language" },
   { name: "TailwindCSS", icon: "tailwindcss", type: "Frontend", detail: "User Interface" },
   { name: "Angular", icon: "angular", type: "Frontend", detail: "Web Framework" },
-  { name: "NestJS", icon: "nestjs", type: "Backend", detail: "Node Framework" },
-  { name: "NodeJS", icon: "nodejs", type: "Backend", detail: "JavaScript Runtime" },
+  { name: "Node.js", icon: "nodejs", type: "Backend", detail: "JavaScript Runtime" },
   { name: "Python", icon: "python", type: "Backend", detail: "Programming Language" },
-  { name: "Golang", icon: "go", type: "Backend", detail: "Programming Language" },
+  { name: "VB.NET", icon: "visualbasic", type: "Backend", detail: "Programming Language" },
+  { name: "MS SQL", icon: "sqldeveloper", type: "Databases & Tools", detail: "Relational Database" },
   { name: "PostgreSQL", icon: "postgresql", type: "Databases & Tools", detail: "Relational Database" },
   { name: "Terraform", icon: "terraform", type: "Cloud & DevOps", detail: "Infrastructure as Code" },
-  { name: "Kubernetes", icon: "kubernetes", type: "Cloud & DevOps", detail: "Container Orchestration" },
   { name: "Docker", icon: "docker", type: "Cloud & DevOps", detail: "Containerization" },
-  { name: "GitHub Actions", icon: "githubactions", type: "Cloud & DevOps", detail: "CI/CD Tool" },
+  { name: "GitHub Actions", icon: "github", type: "Cloud & DevOps", detail: "CI/CD Tool" },
+  { name: "Github Copilot", icon: "copilotgithub", type: "AI", detail: "AI Agent" },
   { name: "AWS", icon: "aws", type: "Cloud & DevOps", detail: "Cloud Provider" },
-  { name: "GCP", icon: "googlecloud", type: "Cloud & DevOps", detail: "Cloud Provider" },
-  { name: "OCI", icon: "oracle", type: "Cloud & DevOps", detail: "Cloud Provider" },
   { name: "Azure", icon: "azure", type: "Cloud & DevOps", detail: "Cloud Provider" },
+  { name: "PowerShell", icon: "powershell", type: "Cloud & DevOps", detail: "Scripting Language" },
 ];
 
 const career = [
@@ -201,7 +203,7 @@ function App2() {
           <div className="technology-grid">
             {visibleTechnologies.map((tech) => (
               <article className="technology-card" key={tech.name}>
-                <div className="technology-icon"><StackIcon name={tech.icon} /></div>
+                <div className="technology-icon"><StackIcon name={tech.icon} variant="dark" /></div>
                 <div><h3>{tech.name}</h3><p>{tech.detail}</p></div>
               </article>
             ))}
