@@ -237,7 +237,7 @@ function App2() {
           <p className="body-copy">Have a project in mind or want to talk about building great software? I'd love to hear from you.</p>
           <a className="contact-button" href="mailto:hello@pritamshyam.com">Say hello <span>↗</span></a>
           <div className="social-links">
-            <a href="linkedin.com/in/brandon-ochia-906b60b8" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="linkedin.com/in/brandonochia" target="_blank" rel="noreferrer">LinkedIn ↗</a>
             <a href="https://github.com/bochia" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </section>
