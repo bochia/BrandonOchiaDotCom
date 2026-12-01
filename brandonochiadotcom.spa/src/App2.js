@@ -140,30 +140,21 @@ function App2() {
         <section id="about" className="content-panel section-anchor">
           <SectionHeading>About Me</SectionHeading>
           <p className="body-copy">
-            Welcome! I'm Brandon Ochia. Here, you'll discover the professional journey that's shaped my skills,
-            leadership, and passion for building meaningful software.
+            Welcome! I'm Brandon Ochia, a full-stack developer with 8 years of experience building software, solving complex problems, and exploring new technologies.
           </p>
           <p className="body-copy">
-            I'm not just someone who codes – I'm a collaborative problem-solver who enjoys translating ideas into
-            scalable, production-ready systems. With 10+ years of experience across multiple domains, I've navigated
-            everything from mobile apps to enterprise platforms, cloud infrastructure, and AI-driven healthcare
-            solutions. Along the way, I've focused on driving technical strategy, elevating engineering standards,
-            and helping teams deliver with confidence.
+          My journey in software development has taken me across a variety of industries, giving me the opportunity to work on everything from integrating machines on manufacturing floors, to collecting their data and creating reports, to developing solutions for the marketing industry, to banking applications, and contributing in the defense sector. Each experience has brought its own unique challenges and perspectives, shaping the way I approach software development and problem-solving.
+          </p>
+          <p>While I enjoy working across the full stack, my primary passion lies in backend development, building the systems, services, and infrastructure that power great applications. I'm always looking for opportunities to learn something new, experiment with emerging technologies, and turn ideas into practical, scalable solutions. This website is a reflection of that mindset. It serves as both my professional portfolio and my personal playground—a place to showcase my work, experiment with new technologies and techniques, and explore the unknown.
+          </p>
+          <p>
+          Under the hood, this site is built using ASP.NET Core Web API for the backend, hosted on an Azure App Service. The frontend is a React.js Single Page Application (SPA), deployed using Azure Static Web Apps. It also incorporates several other technologies, including Entity Framework Core, Bootstrap, and a personal PDF processing NuGet package that I developed and published myself.
           </p>
           <div className="stats-grid">
-            <div className="stat-card"><strong>20<span>+</span></strong><small>Projects done</small></div>
-            <div className="stat-card"><strong>10<span>+</span></strong><small>Years of experience</small></div>
-            <div className="stat-card"><strong>3<span>+</span></strong><small>Certifications obtained</small></div>
-            <div className="stat-card"><strong>3<span>+</span></strong><small>Startup experience</small></div>
-          </div>
-          <div className="about-story">
-            <h3>Early Exploration (2012 - 2018)</h3>
-            <p className="body-copy">
-              My interest in technology started in high school, where I built my first website for a local realtor.
-              That small project opened the door to a world of development and problem-solving. At Iowa State
-              University, I expanded that foundation through hands-on roles, including working at the Apple Store
-              and developing applications for the university's enterprise systems team.
-            </p>
+            <div className="stat-card"><strong>8<span>+</span></strong><small>Years of experience</small></div>
+            <div className="stat-card"><strong>5<span>+</span></strong><small>Projects done</small></div>
+            <div className="stat-card"><strong>1<span>+</span></strong><small>Certifications obtained</small></div>
+            <div className="stat-card"><strong>1<span>+</span></strong><small>Startup experience</small></div>
           </div>
         </section>
 
