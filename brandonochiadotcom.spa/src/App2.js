@@ -1,8 +1,5 @@
 import React, { useState } from "react";
 import "./App2.css";
-
-// If StackIcon is already part of your project, keep this import adjusted
-// to match its package/path. The arrays below store icon names, not JSX.
 import StackIcon from "tech-stack-icons";
 
 
@@ -143,7 +140,7 @@ function App2() {
         <section id="about" className="content-panel section-anchor">
           <SectionHeading>About Me</SectionHeading>
           <p className="body-copy">
-            Welcome! I'm Pritam Shyam. Here, you'll discover the professional journey that's shaped my skills,
+            Welcome! I'm Brandon Ochia. Here, you'll discover the professional journey that's shaped my skills,
             leadership, and passion for building meaningful software.
           </p>
           <p className="body-copy">
@@ -240,14 +237,14 @@ function App2() {
           <p className="body-copy">Have a project in mind or want to talk about building great software? I'd love to hear from you.</p>
           <a className="contact-button" href="mailto:hello@pritamshyam.com">Say hello <span>↗</span></a>
           <div className="social-links">
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="linkedin.com/in/brandon-ochia-906b60b8" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/bochia" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </section>
       </main>
 
       <button className="back-to-top" aria-label="Back to top" onClick={() => navigate("home")}>↑</button>
-      <footer className="footer">© {new Date().getFullYear()} Pritam Shyam. Built with React.</footer>
+      <footer className="footer">© {new Date().getFullYear()} Brandon Ochia. Built with React.</footer>
     </div>
   );
 }
