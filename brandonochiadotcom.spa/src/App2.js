@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./App2.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 import StackIcon from "tech-stack-icons";
 
 //TODO: Add a certfications sections
@@ -61,6 +62,7 @@ const projects = [
     category: "Javascript",
     description: "A chrome extension that allows for url manipulation allowing to get between user-facing portal, admin sites, and development sites at VML MAP.",
     image: "/images/chromeExtensionLogo.png",
+    isPrivate: true,
     tags: ["Chrome", "Javascript", "Extension", "Productivity"],
   },
 ];
@@ -210,12 +212,16 @@ function App2() {
             {visibleProjects.length ? visibleProjects.map((project) => (
               <article className="project-card" key={project.name}>
                 <img src={project.image} alt={`${project.name} preview`} />
-                <div className={project.link ? "project-card-content has-link" : "project-card-content"}>
+                <div className={project.link || project.isPrivate ? "project-card-content has-action" : "project-card-content"}>
                   <h3>{project.name}</h3>
                   <p>{project.description}</p>
                   <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 </div>
-                {project.link && (
+                {project.isPrivate ? (
+                  <span className="project-card-private" role="img" aria-label="Private project">
+                    <i className="bi bi-lock-fill" aria-hidden="true" />
+                  </span>
+                ) : project.link ? (
                   <a
                     className="project-card-link"
                     href={project.link}
@@ -227,7 +233,7 @@ function App2() {
                       <path d="M7 17 17 7M7 7h10v10" />
                     </svg>
                   </a>
-                )}
+                ) : null}
               </article>
             )) : <p className="empty-state">More projects coming soon.</p>}
           </div>

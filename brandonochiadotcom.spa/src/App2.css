@@ -85,7 +85,7 @@ main { width: min(1240px, 86vw); margin: 0 auto; }
 .project-card { position: relative; overflow: hidden; padding: 17px; border: 1px solid #343439; border-radius: 19px; background: #242427; }
 .project-card img { width: 100%; aspect-ratio: 1.08; object-fit: cover; border-radius: 10px; display: block; }
 .project-card-content { padding: 18px 2px 5px; }
-.project-card-content.has-link { padding-bottom: 72px; }
+.project-card-content.has-action { padding-bottom: 72px; }
 .project-card h3 { margin: 0 0 10px; font-size: 19px; }
 .project-card p { margin: 0 0 17px; color: #aaaab3; line-height: 1.55; font-size: 14px; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -94,6 +94,7 @@ main { width: min(1240px, 86vw); margin: 0 auto; }
 .project-card-link:hover { background: #68c9fa; transform: translateY(-2px); }
 .project-card-link:focus-visible { outline: 3px solid #f4f4f6; outline-offset: 3px; }
 .project-card-link svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.project-card-private { position: absolute; right: 17px; bottom: 31px; width: 56px; height: 56px; display: grid; place-items: center; color: #43b9f5; font-size: 55px; }
 .empty-state { color: #aaaab3; }
 .contact-panel { text-align: center; padding-top: 65px; padding-bottom: 65px; }
 .contact-panel .section-heading h2 { margin-bottom: 18px; }
