@@ -128,7 +128,7 @@ function App2() {
             </button>
           </div>
           <div className="hero-photo-wrap">
-            <img className="hero-photo" src="/images/olympicsBeachVBallPic.jpeg" alt="Portrait" />
+            <img className="hero-photo" src="/images/olympicsBeachVBallPic.png" alt="Portrait" />
           </div>
         </section>
 
