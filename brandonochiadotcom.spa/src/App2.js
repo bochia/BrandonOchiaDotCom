@@ -5,6 +5,8 @@ import StackIcon from "tech-stack-icons";
 
 //TODO: Add a certfications sections
 
+//TODO: Need to add a frozen nav menu to the top. As you scroll it should move through the nav menu as well.
+
 //TODO: Make an enum for the type. 
 //TODO: Tech stack icons doesnt have an icon of MS SQL. Need to add one
 const technologies = [
