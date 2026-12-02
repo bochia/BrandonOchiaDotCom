@@ -50,7 +50,7 @@ const projects = [
   {
     name: "CopyPasteBindToNumbersOnKeyboard",
     category: "Python",
-    description: "Simple desktop app that allows user to save copied text to numbers on keyboard. User can then use hotkey to paste saved values later on.",
+    description: "Simple desktop app that allows user to save copied text to numbers on keyboard. User can then use hotkey to paste specific saved values later on.",
     image: "/images/numPad.jpg",
     tags: ["Python", "Desktop", "GUI", "Hotkeys"],
   },

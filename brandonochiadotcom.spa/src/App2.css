@@ -59,7 +59,7 @@ main { width: min(1240px, 86vw); margin: 0 auto; }
 .timeline-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: #203747; border: 1px solid #26739c; color: #48bdfb; font-size: 23px; z-index: 1; }
 .timeline-content h3 { margin: 0 0 12px; font-size: 22px; }
 .role-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; color: #a5a5ae; font-size: 19px; }
-.role-line time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #a7a7b0; }
+.role-line time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; color: #a7a7b0; }
 .toolkit-section { margin: 90px 0 100px; }
 .toolkit-intro { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 35px; }
 .toolkit-intro .section-heading { max-width: 500px; }
