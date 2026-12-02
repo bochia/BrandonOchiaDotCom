@@ -128,7 +128,7 @@ function App2() {
               <span className="status-dot" />
               <span>jamming interstellar loops</span>
             </div>
-            <h1>Building Robust and Scalable Solutions for Dependable Outcomes</h1>
+            <h1 className="gradient-text">Building Robust and Scalable Solutions for Dependable Outcomes</h1>
             <button className="scroll-button" onClick={() => navigate("about")}>
               Scroll down <span aria-hidden="true">↓</span>
             </button>
@@ -241,19 +241,54 @@ function App2() {
           </div>
         </section>
 
-        <section id="contact" className="content-panel contact-panel section-anchor">
-          <SectionHeading>Get In Touch</SectionHeading>
-          <p className="body-copy">Have a project in mind or want to talk about building great software? I'd love to hear from you.</p>
-          <a className="contact-button" href="mailto:hello@pritamshyam.com">Say hello <span>↗</span></a>
-          <div className="social-links">
-            <a href="https://linkedin.com/in/brandonochia" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/bochia" target="_blank" rel="noreferrer">GitHub ↗</a>
-          </div>
-        </section>
       </main>
 
+      <section id="contact" className="footer-contact section-anchor">
+        <div className="footer-contact-intro">
+          <h2 className="gradient-text">Create Together</h2>
+          <p>Let's connect and craft something innovative and impactful. Get in touch today!</p>
+          <div className="footer-social-icons" role="group" aria-label="Connect">
+            <a href="/documents/Resume-BrandonOchia.pdf" target="_blank" rel="noreferrer" aria-label="Resume">
+              <i className="bi bi-book" aria-hidden="true" />
+            </a>
+            <a href="https://github.com/bochia" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <i className="bi bi-github" aria-hidden="true" />
+            </a>
+            <a href="https://linkedin.com/in/brandonochia" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <i className="bi bi-linkedin" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <div className="footer-contact-card">
+          <h3 className="gradient-text">Get in touch</h3>
+          <p>Prefer email? Reach out directly—let's build something meaningful.</p>
+          <a className="contact-button" href="mailto:hello@pritamshyam.com">Email Me</a>
+        </div>
+      </section>
+
       <button className="back-to-top" aria-label="Back to top" onClick={() => navigate("home")}>↑</button>
-      <footer className="footer">© {new Date().getFullYear()} Brandon Ochia. Built with React.</footer>
+      <footer className="footer">
+        <div className="footer-content">
+          <h2 className="gradient-text">Let's create something amazing together!</h2>
+          <div className="footer-columns">
+            <nav className="footer-nav" aria-label="Footer sitemap">
+              <h3>Sitemap</h3>
+              <a href="#home">Home</a>
+              <a href="#about">About</a>
+              <a href="#career">Career</a>
+              <a href="#projects">Projects</a>
+              <a href="#toolkit">Skills</a>
+              <a href="#contact">Contact Me</a>
+            </nav>
+            <nav className="footer-nav" aria-label="Social links">
+              <h3>Socials</h3>
+              <a href="https://github.com/bochia" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://linkedin.com/in/brandonochia" target="_blank" rel="noreferrer">LinkedIn</a>
+            </nav>
+          </div>
+        </div>
+        <p className="footer-copyright">© {new Date().getFullYear()} Brandon Ochia. Built with React.</p>
+      </footer>
     </div>
   );
 }
