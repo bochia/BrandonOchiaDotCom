@@ -45,6 +45,7 @@ const projects = [
     category: "C#/.NET",
     description: "The PDFTools.SplitMerge is a nuget package that provides classes that allow for splitting/merging PDFs. It's flexible and allows for processing PDFs in memory or by using file storage, whichever you prefer. On the github page you will find real code examples of how to use its classes.",
     image: "/images/pdfIcon.png", //TODO: improve this image quality.
+    link: "https://github.com/bochia/PDFToolsCSharp",
     tags: ["C#", ".NET", "Backend", "Nuget", "PDF"],
   },
   {
@@ -52,6 +53,7 @@ const projects = [
     category: "Python",
     description: "Simple desktop app that allows user to save copied text to numbers on keyboard. User can then use hotkey to paste specific saved values later on.",
     image: "/images/numPad.jpg",
+    link: "https://github.com/bochia/CopyPasteBindToNumbersOnKeyboard",
     tags: ["Python", "Desktop", "GUI", "Hotkeys"],
   },
   {
@@ -208,11 +210,24 @@ function App2() {
             {visibleProjects.length ? visibleProjects.map((project) => (
               <article className="project-card" key={project.name}>
                 <img src={project.image} alt={`${project.name} preview`} />
-                <div className="project-card-content">
+                <div className={project.link ? "project-card-content has-link" : "project-card-content"}>
                   <h3>{project.name}</h3>
                   <p>{project.description}</p>
                   <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 </div>
+                {project.link && (
+                  <a
+                    className="project-card-link"
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View ${project.name} project`}
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                )}
               </article>
             )) : <p className="empty-state">More projects coming soon.</p>}
           </div>
