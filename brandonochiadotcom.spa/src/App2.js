@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./App2.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import StackIcon from "tech-stack-icons";
+import Typed from "typed.js";
 
 //TODO: Add a certfications sections
 
@@ -71,6 +72,15 @@ const projects = [
 
 const filters = ["All", "Frontend", "Backend", "Cloud & DevOps", "Databases", "AI"];
 const projectFilters = ["All", "C#/.NET", "Python", "Cloud", "Javascript"];
+const heroDescriptors = [
+  "Full-Stack Developer",
+  "Software Engineer",
+  "UW - Madison Graduate",
+  "Mechanical Engineering - Bachelor of Science Degree",
+  "Fisherman",
+  "Gamer",
+  "Devoted Cat Dad",
+];
 
 function SectionHeading({ eyebrow, children, description }) {
   return (
@@ -86,6 +96,20 @@ function App2() {
   const [activeSection, setActiveSection] = useState("home");
   const [techFilter, setTechFilter] = useState("All");
   const [projectFilter, setProjectFilter] = useState("All");
+  const typedTarget = useRef(null);
+
+  useEffect(() => {
+    const typed = new Typed(typedTarget.current, {
+      strings: heroDescriptors,
+      smartBackspace: true,
+      typeSpeed: 50,
+      backSpeed: 25,
+      backDelay: 1200,
+      loop: true,
+    });
+
+    return () => typed.destroy();
+  }, []);
 
   const visibleTechnologies = techFilter === "All"
     ? technologies
@@ -126,7 +150,7 @@ function App2() {
             <div className="status-line">
               <span className="avatar-mini">BO</span>
               <span className="status-dot" />
-              <span>jamming interstellar loops</span>
+              <span className="typed-descriptor" ref={typedTarget} />
             </div>
             <h1 className="gradient-text">Building Robust and Scalable Solutions for Dependable Outcomes</h1>
             <button className="scroll-button" onClick={() => navigate("about")}>
