@@ -4,14 +4,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import StackIcon from "tech-stack-icons";
 import Typed from "typed.js";
 
-// TODO: mobile menu active section seems to have a bug.
-//TODO: Add a certfications sections
-//TODO: Make typed type a lot slower.
 
-//TODO: Need to add a frozen nav menu to the top. As you scroll it should move through the nav menu as well.
-
-//TODO: Make an enum for the type. 
-//TODO: Tech stack icons doesnt have an icon of MS SQL. Need to add one
 const technologies = [
   { name: "C#", icon: "c#", type: "Backend", detail: "Programming Language" },
   { name: ".NET", icon: "net", type: "Backend", detail: "Web Framework" },
@@ -36,7 +29,6 @@ const technologies = [
   { name: "Github Copilot", icon: "copilotgithub", type: "AI", detail: "AI Agent" },
 ];
 
-//TODO: add logos for the different companies.
 const career = [
   { company: "BAM Technologies", roles: [{ title: "Senior Full-Stack Software Engineer", dates: "April 2025 – Present" }] },
   { company: "US Bank", roles: [{ title: "Full-Stack Software Engineer", dates: "Dec 2024 – April 2025" }]},
