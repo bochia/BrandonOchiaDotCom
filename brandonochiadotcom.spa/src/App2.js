@@ -49,7 +49,7 @@ const projects = [
   {
     name: "PDFTools.SplitMerge",
     category: "C#/.NET",
-    description: "The PDFTools.SplitMerge is a nuget package that provides classes that allow for splitting/merging PDFs. It's flexible and allows for processing PDFs in memory or by using file storage, whichever you prefer. On the github page you will find real code examples of how to use its classes.",
+    description: "The PDFTools.SplitMerge is a nuget package that provides classes that allow for splitting/merging PDFs. It's flexible and allows for processing in memory or by using file storage, whichever you prefer. On the nuget/github pages you will find real code examples of how to use its classes.",
     image: "/images/pdfIcon.png", //TODO: improve this image quality.
     link: "https://www.nuget.org/packages/PdfTools.SplitMerge/",
     tags: ["C#", ".NET", "Backend", "Nuget", "PDF"],
@@ -65,7 +65,7 @@ const projects = [
   {
     name: "BRIEF Productivity Extension",
     category: "Javascript",
-    description: "A chrome extension that allows for url manipulation allowing to get between user-facing portal, admin sites, and development sites at VML MAP.",
+    description: "A chrome extension that allows for url manipulation to get between the user-facing portal, admin sites, and development environments at VML MAP.",
     image: "/images/chromeExtensionLogo.png",
     isPrivate: true,
     tags: ["Chrome", "Javascript", "Extension", "Productivity"],
