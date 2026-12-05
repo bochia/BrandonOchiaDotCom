@@ -17,7 +17,10 @@ builder.Services.AddCors(options =>
     options.AddPolicy(name: AllowedSpecificOrigins,
                       policy =>
                       {
-                          policy.WithOrigins("https://localhost:3000");
+                          policy.WithOrigins(
+                              "https://localhost:3000",
+                              "https://ambitious-coast-06e821f03.5.azurestaticapps.net",
+                              "https://brandonochia.com");
                       });
 });
 
