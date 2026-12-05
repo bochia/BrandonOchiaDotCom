@@ -112,6 +112,36 @@ function App2() {
     return () => typed.destroy();
   }, []);
 
+  // Update the active section in nav menu based on scroll position.
+  useEffect(() => {
+    const sectionIds = ["home", "about", "career", "toolkit", "projects", "contact"];
+    const updateActiveSection = () => {
+      // Use the area just below the fixed header to determine which section is current.
+      const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 112;
+      const activationPoint = headerHeight + 20;
+      let currentSection = "home";
+
+      // The last section that has crossed this point gets the active nav highlight.
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= activationPoint) {
+          currentSection = id;
+        }
+      });
+
+      setActiveSection(currentSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, []);
+
   const visibleTechnologies = techFilter === "All"
     ? technologies
     : technologies.filter((item) => item.type === techFilter);
@@ -130,15 +160,22 @@ function App2() {
       <header className="site-header">
         <a className="brand" href="#home" onClick={() => navigate("home")}>BO</a>
         <nav className="nav-pill" aria-label="Main navigation">
-          {["Home", "About", "Career", "Projects", "Contact"].map((item) => {
-            const id = item.toLowerCase();
+          {[
+            { label: "Home", id: "home" },
+            { label: "About", id: "about" },
+            { label: "Career", id: "career" },
+            // The navigation calls the toolkit section "Skills".
+            { label: "Skills", id: "toolkit" },
+            { label: "Projects", id: "projects" },
+            { label: "Contact", id: "contact" },
+          ].map(({ label, id }) => {
             return (
               <button
                 key={id}
                 className={activeSection === id ? "nav-link active" : "nav-link"}
                 onClick={() => navigate(id)}
               >
-                {item}
+                {label}
               </button>
             );
           })}
