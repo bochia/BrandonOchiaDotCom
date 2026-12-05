@@ -21,34 +21,36 @@ function PdfSplitter({ selectedOption, fileRef, inputRangeOrInterval, selectChan
 
         //TODO: make it so interval can only be a number input.
         inputHtml = (
-            <div className={styles.formStyle}>
-                <label><b>{inputLabelText}</b></label>
-                <input class="form-control" type='text' placeholder={inputPlaceholderText} onChange={inputChangeHandler} value={inputRangeOrInterval}></input>
-                <button class="btn btn-primary" onClick={submitToApiHandler} disabled={!selectedOption}>Split PDF</button>
+            <div className={styles.field}>
+                <label className={styles.label} htmlFor="split-range">{inputLabelText}</label>
+                <input className="form-control" id="split-range" type="text" placeholder={inputPlaceholderText} onChange={inputChangeHandler} value={inputRangeOrInterval} />
+                <button className={`btn ${styles.splitButton}`} onClick={submitToApiHandler} disabled={!selectedOption}>Split PDF</button>
             </div>
         );
     }
 
     return (
-        <div>
-            <h1 class="mt-3">PDF Splitter</h1>
-            <p>
-                The backend for this page utilizes a PDF processor nuget package that I created and deployed myself.
-                The package is called "PDFTools.SplitMerge"" and allows for splitting/merging PDFs.
-                It contains class implementations that allow for processing PDFs in memory or by using file storage, whichever you prefer.
+        <div className={styles.content}>
+            <p className={styles.description}>
+                Split a PDF by page range or interval. Choose a file and split type to get started.
             </p>
-            <a class="btn btn-primary me-2" href="https://www.nuget.org/packages/PdfTools.SplitMerge/" target="_blank" rel="noreferrer">Nuget Package</a>
-            <a class="btn btn-primary" href="https://github.com/bochia/PDFToolsCSharp" target="_blank" rel="noreferrer">GitHub Source Code</a><br />
-            <br />
+            <div className={styles.resources}>
+                <a className={styles.resourceLink} href="https://www.nuget.org/packages/PdfTools.SplitMerge/" target="_blank" rel="noreferrer">NuGet package <i className="bi bi-box-arrow-up-right" aria-hidden="true" /></a>
+                <a className={styles.resourceLink} href="https://github.com/bochia/PDFToolsCSharp" target="_blank" rel="noreferrer">Source code <i className="bi bi-box-arrow-up-right" aria-hidden="true" /></a>
+            </div>
             <div className={styles.formStyle}>
-                <label><b>Choose a file:</b></label>
-                <input class="form-control" type='file' accept="application/pdf" ref={fileRef} />
-                <label><b>Split Type:</b></label>
-                <select class="form-select" id="dropdown" value={selectedOption} onChange={selectChangeHandler}>
-                    <option value="">--Please choose an option--</option>
-                    <option value="1">Range</option>
-                    <option value="2">Interval</option>
-                </select>
+                <div className={styles.field}>
+                    <label className={styles.label} htmlFor="pdf-file">PDF file</label>
+                    <input className="form-control" id="pdf-file" type="file" accept="application/pdf" ref={fileRef} />
+                </div>
+                <div className={styles.field}>
+                    <label className={styles.label} htmlFor="split-type">Split type</label>
+                    <select className={`form-select ${!selectedOption ? styles.placeholderSelect : ""}`} id="split-type" value={selectedOption} onChange={selectChangeHandler}>
+                    <option value="">Choose a split method...</option>
+                    <option value="1">Page range</option>
+                    <option value="2">Every N pages</option>
+                    </select>
+                </div>
                 {inputHtml}
             </div>
         </div>

@@ -1,5 +1,135 @@
 .formStyle {
     display: flex;
-    flex-direction: column; /* Make elements stack vertically */
-    gap: 10px; /* Add spacing between each element */
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #343943;
+    border-radius: 14px;
+    background: #19191c;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+}
+
+.description {
+    margin: 0;
+    color: #b9bbc4;
+    line-height: 1.55;
+}
+
+.resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.resourceLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid #3a424c;
+    border-radius: 9px;
+    color: #b8e6fb;
+    background: #252a30;
+    font-size: 14px;
+    text-decoration: none;
+    transition: border-color .2s, background .2s, color .2s;
+}
+
+.resourceLink:hover {
+    border-color: #43b9f5;
+    color: #f4f4f6;
+    background: #2b333b;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label {
+    color: #e7e8ec;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.formStyle input,
+.formStyle select {
+    min-height: 44px;
+    border-color: #454750;
+    background-color: #252529;
+    color: #f4f4f6;
+}
+
+.formStyle input:focus,
+.formStyle select:focus {
+    border-color: #43b9f5;
+    box-shadow: 0 0 0 .2rem rgba(67, 185, 245, .18);
+}
+
+.formStyle select.placeholderSelect {
+    color: #aeb2bc;
+}
+
+.formStyle select option {
+    color: #f4f4f6;
+    background: #252529;
+}
+
+.formStyle input[type="file"]::file-selector-button {
+    margin: -1px 12px -1px -1px;
+    padding: 10px 14px;
+    border: 0;
+    border-right: 1px solid #454750;
+    border-radius: 6px 0 0 6px;
+    background: #343840;
+    color: #f4f4f6;
+    transition: background-color .18s, color .18s;
+}
+
+.formStyle input[type="file"]:hover::file-selector-button {
+    background: #43b9f5;
+    color: #10212b;
+}
+
+.formStyle input[type="file"]:focus-visible {
+    outline: 2px solid #43b9f5;
+    outline-offset: 2px;
+}
+
+.splitButton {
+    align-self: flex-start;
+    min-width: 128px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: #43b9f5;
+    color: #10212b;
+    font-weight: 600;
+}
+
+.splitButton:hover:not(:disabled) {
+    background: #68c9fa;
+    color: #10212b;
+}
+
+.splitButton:focus-visible {
+    outline: 3px solid #f4f4f6;
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .formStyle {
+        padding: 14px;
+    }
+
+    .resources {
+        gap: 8px;
+    }
 }

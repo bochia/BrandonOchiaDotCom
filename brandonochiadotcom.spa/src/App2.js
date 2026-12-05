@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Modal, ModalHeader, ModalBody } from "reactstrap";
 import "./App2.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import StackIcon from "tech-stack-icons";
 import Typed from "typed.js";
+import PdfSplitterContainer from "./pages/pdfSplitter/PdfSplitterContainer";
 
 
 const technologies = [
@@ -43,7 +45,7 @@ const projects = [
     category: "C#/.NET",
     description: "The PDFTools.SplitMerge is a nuget package that provides classes that allow for splitting/merging PDFs. It's flexible and allows for processing in memory or by using file storage, whichever you prefer. On the nuget/github pages you will find real code examples of how to use its classes.",
     image: "/images/pdfIcon.png", //TODO: improve this image quality.
-    link: "https://www.nuget.org/packages/PdfTools.SplitMerge/",
+    modal: "pdfSplitter",
     tags: ["C#", ".NET", "Backend", "Nuget", "PDF"],
   },
   {
@@ -89,6 +91,7 @@ function SectionHeading({ eyebrow, children, description }) {
 function App2() {
   const [activeSection, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [pdfSplitterOpen, setPdfSplitterOpen] = useState(false);
   const [techFilter, setTechFilter] = useState("All");
   const [projectFilter, setProjectFilter] = useState("All");
   const typedTarget = useRef(null);
@@ -284,7 +287,7 @@ function App2() {
             {visibleProjects.length ? visibleProjects.map((project) => (
               <article className="project-card" key={project.name}>
                 <img src={project.image} alt={`${project.name} preview`} />
-                <div className={project.link || project.isPrivate ? "project-card-content has-action" : "project-card-content"}>
+                <div className={project.link || project.modal || project.isPrivate ? "project-card-content has-action" : "project-card-content"}>
                   <h3>{project.name}</h3>
                   <p>{project.description}</p>
                   <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
@@ -293,6 +296,17 @@ function App2() {
                   <span className="project-card-private" role="img" aria-label="Private project">
                     <i className="bi bi-lock-fill" aria-hidden="true" />
                   </span>
+                ) : project.modal === "pdfSplitter" ? (
+                  <button
+                    type="button"
+                    className="project-card-link"
+                    onClick={() => setPdfSplitterOpen(true)}
+                    aria-label={`Open ${project.name}`}
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </button>
                 ) : project.link ? (
                   <a
                     className="project-card-link"
@@ -312,6 +326,26 @@ function App2() {
         </section>
 
       </main>
+
+      <Modal
+        isOpen={pdfSplitterOpen}
+        toggle={() => setPdfSplitterOpen(false)}
+        centered
+        size="lg"
+        contentClassName="pdf-splitter-modal"
+        scrollable
+        aria-labelledby="pdf-splitter-modal-title"
+      >
+        <ModalHeader
+          id="pdf-splitter-modal-title"
+          toggle={() => setPdfSplitterOpen(false)}
+        >
+          PDFTools.SplitMerge
+        </ModalHeader>
+        <ModalBody>
+          <PdfSplitterContainer />
+        </ModalBody>
+      </Modal>
 
       <section id="contact" className="footer-contact section-anchor">
         <div className="footer-contact-intro">
