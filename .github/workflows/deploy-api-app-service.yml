@@ -1,0 +1,40 @@
+name: Deploy API to Azure App Service
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - "BrandonOchiaDotCom.API/**"
+      - "BrandonOchiaDotCom.BLL/**"
+      - "BrandonOchiaDotCom.DAL/**"
+      - "BrandonOchiaDotCom.Domain/**"
+      - "BrandonOchiaDotCom.sln"
+      - "nuget.config"
+      - ".github/workflows/deploy-api-app-service.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish API
+        run: dotnet publish BrandonOchiaDotCom.API/BrandonOchiaDotCom.API.csproj --configuration Release --output ./publish
+
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: brandonochiadotcomapi
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ./publish
