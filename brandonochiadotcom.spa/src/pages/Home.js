@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import Typed from 'typed.js'
-import SkillTile from '../components/SkillTile';
 import ProjectTile from '../components/ProjectTile';
 import ResumeTile from '../components/ResumeTile';
 import AboutMeSection from '../components/AboutSection';
