@@ -297,7 +297,7 @@ function App2() {
       <button className="back-to-top" aria-label="Back to top" onClick={() => navigate("home")}>↑</button>
       <footer className="footer">
         <div className="footer-content">
-          <h2 className="gradient-text">Let's create something amazing together!</h2>
+          <h2 className="gradient-text">Ideas become impact, one solution at a time.</h2>
           <div className="footer-columns">
             <nav className="footer-nav" aria-label="Footer sitemap">
               <h3>Sitemap</h3>
