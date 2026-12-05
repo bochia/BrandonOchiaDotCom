@@ -157,8 +157,22 @@ main { width: min(1240px, 86vw); margin: 0 auto; }
   .section-monogram { right: 24px; bottom: 20px; font-size: 48px; }
   .body-copy { font-size: 16px; }
   .stats-grid { grid-template-columns: repeat(2,1fr); gap: 12px; }
-  .stat-card { min-height: 105px; }
+  .stat-card {
+    min-height: 120px;
+    padding: 12px 8px;
+    gap: 8px;
+    text-align: center;
+  }
   .stat-card strong { font-size: 32px; }
+  .stat-card small {
+    max-width: 130px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1.25;
+  }
   .timeline-item { grid-template-columns: 54px 1fr; gap: 10px; }
   .timeline-content h3 { font-size: 18px; }
   .role-line { font-size: 16px; }
