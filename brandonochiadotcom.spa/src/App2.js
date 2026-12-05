@@ -5,6 +5,7 @@ import StackIcon from "tech-stack-icons";
 import Typed from "typed.js";
 
 //TODO: Add a certfications sections
+//TODO: Make typed type a lot slower.
 
 //TODO: Need to add a frozen nav menu to the top. As you scroll it should move through the nav menu as well.
 
@@ -181,6 +182,8 @@ function App2() {
             <div className="stat-card"><strong>1<span>+</span></strong><small>Certifications obtained</small></div>
             <div className="stat-card"><strong>1<span>+</span></strong><small>Startup experience</small></div>
           </div>
+          <br />
+          <span className="section-monogram" aria-hidden="true">BO</span>
         </section>
 
         <section id="career" className="content-panel section-anchor">
@@ -200,6 +203,7 @@ function App2() {
               </article>
             ))}
           </div>
+          <span className="section-monogram" aria-hidden="true">BO</span>
         </section>
 
         <section id="toolkit" className="toolkit-section section-anchor">
