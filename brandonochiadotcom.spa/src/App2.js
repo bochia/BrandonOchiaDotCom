@@ -327,7 +327,7 @@ function App2() {
           <p>Let's connect and craft something innovative and impactful. Get in touch today!</p>
           <div className="footer-social-icons" role="group" aria-label="Connect">
             <a href="/documents/Resume-BrandonOchia.pdf" target="_blank" rel="noreferrer" aria-label="Resume">
-              <i className="bi bi-book" aria-hidden="true" />
+              <i className="bi bi-file-earmark-person-fill" aria-hidden="true" />
             </a>
             <a href="https://github.com/bochia" target="_blank" rel="noreferrer" aria-label="GitHub">
               <i className="bi bi-github" aria-hidden="true" />
