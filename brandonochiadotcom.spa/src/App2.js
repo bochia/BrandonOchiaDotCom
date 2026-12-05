@@ -4,6 +4,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import StackIcon from "tech-stack-icons";
 import Typed from "typed.js";
 
+// TODO: mobile menu active section seems to have a bug.
 //TODO: Add a certfications sections
 //TODO: Make typed type a lot slower.
 
@@ -95,6 +96,7 @@ function SectionHeading({ eyebrow, children, description }) {
 
 function App2() {
   const [activeSection, setActiveSection] = useState("home");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [techFilter, setTechFilter] = useState("All");
   const [projectFilter, setProjectFilter] = useState("All");
   const typedTarget = useRef(null);
@@ -152,6 +154,7 @@ function App2() {
 
   const navigate = (id) => {
     setActiveSection(id);
+    setMobileMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -159,7 +162,17 @@ function App2() {
     <div className="portfolio">
       <header className="site-header">
         <a className="brand" href="#home" onClick={() => navigate("home")}>BO</a>
-        <nav className="nav-pill" aria-label="Main navigation">
+        <button
+          className="mobile-menu-toggle"
+          type="button"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
+        >
+          <i className={`bi ${mobileMenuOpen ? "bi-x-lg" : "bi-list"}`} aria-hidden="true" />
+        </button>
+        <nav id="main-navigation" className={`nav-pill${mobileMenuOpen ? " open" : ""}`} aria-label="Main navigation">
           {[
             { label: "Home", id: "home" },
             { label: "About", id: "about" },
