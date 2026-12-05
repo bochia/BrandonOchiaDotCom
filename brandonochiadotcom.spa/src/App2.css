@@ -98,7 +98,7 @@ main { width: min(1240px, 86vw); margin: 0 auto; }
 .project-card-link:hover { background: #68c9fa; transform: translateY(-2px); }
 .project-card-link:focus-visible { outline: 3px solid #f4f4f6; outline-offset: 3px; }
 .project-card-link:disabled { cursor: default; }
-.pdf-splitter-modal { border: 2px solid #43b9f5; border-radius: 18px; background: #202023; color: #f4f4f6; box-shadow: 0 0 24px rgba(67,185,245,.2), 0 24px 70px rgba(0,0,0,.45); }
+.pdf-splitter-modal { border: 2px solid #286b89; border-radius: 18px; background: #202023; color: #f4f4f6; box-shadow: 0 0 14px rgba(67,185,245,.07), 0 24px 70px rgba(0,0,0,.45); }
 .pdf-splitter-modal .modal-header { padding: 18px 22px; border-bottom-color: #343439; }
 .pdf-splitter-modal .modal-title { color: #f4f4f6; font-size: 19px; font-weight: 650; }
 .pdf-splitter-modal .btn-close { filter: invert(1) grayscale(100%); }
