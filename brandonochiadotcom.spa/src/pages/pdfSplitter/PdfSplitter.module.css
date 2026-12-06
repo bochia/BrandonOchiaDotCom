@@ -12,6 +12,39 @@
 .content {
     display: flex;
     flex-direction: column;
+    position: relative;
+}
+
+.loadingOverlay {
+    position: absolute;
+    z-index: 20;
+    inset: -20px -22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 14px;
+    background: rgba(25, 25, 28, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f4f4f6;
+    font-weight: 600;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 5px solid rgba(67, 185, 245, 0.25);
+    border-top-color: #43b9f5;
+    border-radius: 50%;
+    animation: pdf-spinner-spin 0.75s linear infinite;
+}
+
+@keyframes pdf-spinner-spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .description {

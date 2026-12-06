@@ -2,7 +2,7 @@
 import styles from './PdfSplitter.module.css';
 
 // This is the presentational componennt.
-function PdfSplitter({ selectedOption, fileRef, inputRangeOrInterval, selectChangeHandler, inputChangeHandler, submitToApiHandler }) {
+function PdfSplitter({ selectedOption, fileRef, inputRangeOrInterval, selectChangeHandler, inputChangeHandler, submitToApiHandler, inProgress }) {
 
     let inputLabelText;
     let inputPlaceholderText;
@@ -24,13 +24,19 @@ function PdfSplitter({ selectedOption, fileRef, inputRangeOrInterval, selectChan
             <div className={styles.field}>
                 <label className={styles.label} htmlFor="split-range">{inputLabelText}</label>
                 <input className="form-control" id="split-range" type="text" placeholder={inputPlaceholderText} onChange={inputChangeHandler} value={inputRangeOrInterval} />
-                <button className={`btn ${styles.splitButton}`} onClick={submitToApiHandler} disabled={!selectedOption}>Split PDF</button>
+                <button className={`btn ${styles.splitButton}`} onClick={submitToApiHandler} disabled={!selectedOption || inProgress}>Split PDF</button>
             </div>
         );
     }
 
     return (
         <div className={styles.content}>
+            {inProgress && (
+                <div className={styles.loadingOverlay} role="status" aria-live="polite" aria-label="Splitting PDF">
+                    <div className={styles.spinner} aria-hidden="true" />
+                    <span>Splitting PDF...</span>
+                </div>
+            )}
             <p className={styles.description}>
                 Split a PDF by page range or interval. Choose a file and split type to get started.
             </p>

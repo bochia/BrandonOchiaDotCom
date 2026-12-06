@@ -4,6 +4,7 @@ import PdfSplitter from './PdfSplitter';
 function PdfSplitterContainer() {
     const [selectedOption, setSelectedOption] = useState('');
     const [inputRangeOrInterval, setInputRangeOrInterval] = useState('');
+    const [inProgress, setInProgress] = useState(false);
     const fileRef = React.useRef();
 
     const handleSelectChange = (event) => {
@@ -19,7 +20,7 @@ function PdfSplitterContainer() {
         setInputRangeOrInterval(event.target.value);
     }
 
-    function submitToApi() {
+    async function submitToApi() {
         try {
             // check api base url before making call
             if (!process.env.REACT_APP_API_BASE_URL) {
@@ -33,29 +34,29 @@ function PdfSplitterContainer() {
                 return;
             }
 
+            setInProgress(true);
+
             const formData = new FormData();
             formData.append('files', file);
 
             // call PDF splitter endpoint
-            fetch(`${process.env.REACT_APP_API_BASE_URL}/PdfSplitter/split/${selectedOption}?inputRangeOrInterval=${inputRangeOrInterval}`, {
+            const response = await fetch(`${process.env.REACT_APP_API_BASE_URL}/PdfSplitter/split/${selectedOption}?inputRangeOrInterval=${inputRangeOrInterval}`, {
                 method: 'POST',
                 body: formData,
-            }).then((response) => {
-                if (!response.ok) {
-                    throw new Error('Call to PDF splitter endpoint failed.');
-                }
+            });
 
-                // Get the response as a Blob
-                return response.blob();
-            }).then(blob => {
-                downloadTheZipFile(blob);
-            }).catch(error => {
-                const errorMessage = 'Ooops, something went wrong....There was an error with the splitting the PDF.';
-                console.log(errorMessage);
-                alert(errorMessage);
-            });;
+            if (!response.ok) {
+                throw new Error('Call to PDF splitter endpoint failed.');
+            }
+
+            const blob = await response.blob();
+            downloadTheZipFile(blob);
         } catch (error) {
             console.error('Error:', error);
+            const errorMessage = 'Ooops, something went wrong....There was an error with the splitting the PDF.';
+            alert(errorMessage);
+        } finally {
+            setInProgress(false);
         }
     }
 
@@ -66,6 +67,7 @@ function PdfSplitterContainer() {
         selectChangeHandler={handleSelectChange}
         inputChangeHandler={handleInputChange}
         submitToApiHandler={submitToApi}
+        inProgress={inProgress}
     />
 }
 
