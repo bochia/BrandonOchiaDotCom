@@ -60,7 +60,7 @@ const projects = [
     name: "BRIEF Productivity Extension",
     category: "Javascript",
     description: "A chrome extension that allows for url manipulation to get between the user-facing portal, admin sites, and development environments at VML MAP.",
-    image: "/images/chromeExtensionLogo.png",
+    image: "/images/chromeExtensionLogo.webp",
     isPrivate: true,
     tags: ["Chrome", "Javascript", "Extension", "Productivity"],
   },
