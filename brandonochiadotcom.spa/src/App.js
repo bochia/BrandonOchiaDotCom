@@ -4,6 +4,7 @@ import "./App.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import StackIcon from "tech-stack-icons";
 import Typed from "typed.js";
+import CertificatesSection from "./components/CertificatesSection";
 import PdfSplitterContainer from "./pages/pdfSplitter/PdfSplitterContainer";
 
 
@@ -37,15 +38,6 @@ const career = [
   { company: "VML MAP", roles: [{ title: ".NET / Node.js Backend Developer", dates: "Feb 2022 – Nov 2024" }]},
   { company: "Cybertrol Engineering", roles: [{ title: "Senior Software Engineer", dates: "Jan 2019 – Feb 2022" }]},
   { company: "Lexx Technologies", roles: [{ title: "Software Development Engineer", dates: "Summer 2018" }]},
-];
-
-const certificates = [
-  {
-    name: "CompTIA Security+",
-    code: "SY0-701",
-    validFrom: "November 25, 2025",
-    validUntil: "November 25, 2028",
-  },
 ];
 
 const projects = [
@@ -376,36 +368,7 @@ function App() {
           </div>
         </section>
 
-        <section id="certificates" className="content-panel certificates-section section-anchor">
-          <SectionHeading>
-            Certifications
-          </SectionHeading>
-          {certificates.length > 0 ? (
-            <div className="certificates-grid">
-              {certificates.map((certificate) => (
-                <article className="certificate-card" key={`${certificate.name}-${certificate.code}`}>
-                  <div className="certificate-icon" aria-hidden="true">
-                    <i className="bi bi-award" />
-                  </div>
-                  <div>
-                    <h3>{certificate.name}</h3>
-                    <p className="certificate-code">Code: {certificate.code}</p>
-                    <p className="certificate-validity">
-                      Valid {certificate.validFrom} – {certificate.validUntil || "No expiration"}
-                    </p>
-                    {certificate.credentialUrl && (
-                      <a className="certificate-link" href={certificate.credentialUrl} target="_blank" rel="noreferrer">
-                        View credential <i className="bi bi-box-arrow-up-right" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <p className="certificates-empty">Certificate details will be added soon.</p>
-          )}
-        </section>
+        <CertificatesSection />
 
       </main>
 
