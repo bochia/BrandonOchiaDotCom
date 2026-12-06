@@ -4,7 +4,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import Typed from "typed.js";
 import AboutMeSection from "./components/AboutMeSection";
 import CareerSection from "./components/CareerSection";
-import CertificatesSection from "./components/CertificatesSection";
+import CertificationsSection from "./components/CertificationsSection";
 import ContactMeSection from "./components/ContactMeSection";
 import Footer from "./components/Footer";
 import PdfSplitterModal from "./components/PdfSplitterModal";
@@ -43,7 +43,7 @@ function App() {
 
   // Update the active section in nav menu based on scroll position.
   useEffect(() => {
-    const sectionIds = ["home", "about", "career", "certificates", "toolkit", "projects", "contact"];
+    const sectionIds = ["home", "about", "career", "toolkit", "projects", "certifications", "contact"];
     const updateActiveSection = () => {
       // Use the area just below the fixed header to determine which section is current.
       const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 112;
@@ -96,10 +96,9 @@ function App() {
             { label: "Home", id: "home" },
             { label: "About", id: "about" },
             { label: "Career", id: "career" },
-            { label: "Certificates", id: "certificates" },
-            // The navigation calls the toolkit section "Skills".
             { label: "Skills", id: "toolkit" },
             { label: "Projects", id: "projects" },
+            { label: "Certifications", id: "certifications" },
             { label: "Contact", id: "contact" },
           ].map(({ label, id }) => {
             return (
@@ -116,6 +115,7 @@ function App() {
       </header>
 
       <main>
+        {/* Home Section */}
         <section id="home" className="hero section-anchor">
           <div className="hero-copy">
             <div className="status-line">
@@ -134,11 +134,10 @@ function App() {
         </section>
 
         <AboutMeSection />
-
         <CareerSection />
         <ToolkitSection />
         <ProjectsSection onOpenPdfSplitter={() => setPdfSplitterOpen(true)} />
-        <CertificatesSection />
+        <CertificationsSection />
 
       </main>
 
@@ -148,7 +147,6 @@ function App() {
       />
 
       <ContactMeSection />
-
       <Footer onBackToTop={() => navigate("home")} />
     </div>
   );

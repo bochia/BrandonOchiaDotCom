@@ -1,4 +1,4 @@
-import "./CertificatesSection.css";
+import "./CertificationsSection.css";
 
 const certificates = [
   {
@@ -9,9 +9,9 @@ const certificates = [
   },
 ];
 
-function CertificatesSection() {
+function CertificationsSection() {
   return (
-    <section id="certificates" className="content-panel certificates-section section-anchor">
+    <section id="certifications" className="content-panel certifications-section section-anchor">
       <div className="section-heading">
         <h2>Certifications</h2>
       </div>
@@ -44,4 +44,4 @@ function CertificatesSection() {
   );
 }
 
-export default CertificatesSection;
+export default CertificationsSection;
