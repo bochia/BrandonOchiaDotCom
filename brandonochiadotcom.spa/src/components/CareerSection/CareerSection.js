@@ -5,7 +5,8 @@ const career = [
   { company: "US Bank", location: "Minneapolis, MN", roles: [{ title: "Full-Stack Software Engineer", dates: "Dec 2024 – April 2025" }] },
   { company: "VML MAP", location: "Madrid, Spain", roles: [{ title: ".NET / Node.js Backend Developer", dates: "Feb 2022 – Nov 2024" }] },
   { company: "Cybertrol Engineering", location: "Minneapolis, MN", roles: [{ title: "Senior Software Engineer", dates: "Jan 2019 – Feb 2022" }] },
-  { company: "Lexx Technologies", location: "Melbourne, Australia", roles: [{ title: "Software Development Engineer", dates: "Summer 2018" }] },
+  { company: "Lexx Technologies", location: "Melbourne, Australia", roles: [{ title: "Software Development Intern", dates: "Summer 2018" }] },
+  { company: "The Toro Company", location: "Minneapolis, MN", roles: [{ title: "Quality Engineering Intern", dates: "Summer 2017" }] },
 ];
 
 function CareerSection() {
