@@ -4,8 +4,8 @@ const certificates = [
   {
     name: "CompTIA Security+",
     code: "SY0-701",
-    validFrom: "November 25, 2025",
-    validUntil: "November 25, 2028",
+    validFrom: "Nov 25, 2025",
+    validUntil: "Nov 25, 2028",
   },
 ];
 
