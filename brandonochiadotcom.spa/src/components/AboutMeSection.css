@@ -1,0 +1,27 @@
+.body-copy { color: #d4d4d9; font-size: 18px; line-height: 1.65; margin: 0 0 18px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; margin: 28px 0 38px; }
+.stat-card { min-height: 116px; border-radius: 14px; background: #3b3b42; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.stat-card strong { font-size: 38px; line-height: 1; }
+.stat-card strong span { color: #43b9f5; padding-left: 2px; }
+.stat-card small { font-size: 15px; color: #e3e3e8; }
+
+@media (max-width: 720px) {
+  .body-copy { font-size: 16px; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); gap: 12px; }
+  .stat-card {
+    min-height: 120px;
+    padding: 12px 8px;
+    gap: 8px;
+    text-align: center;
+  }
+  .stat-card strong { font-size: 32px; }
+  .stat-card small {
+    max-width: 130px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+}
