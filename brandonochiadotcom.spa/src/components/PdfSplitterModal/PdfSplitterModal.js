@@ -1,5 +1,5 @@
 import { Modal, ModalBody, ModalHeader } from "reactstrap";
-import PdfSplitterContainer from "../pages/pdfSplitter/PdfSplitterContainer";
+import PdfSplitterContainer from "../../pages/pdfSplitter/PdfSplitterContainer";
 import "./PdfSplitterModal.css";
 
 function PdfSplitterModal({ isOpen, onClose }) {

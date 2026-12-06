@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import AboutMeSection from "./components/AboutMeSection";
-import CareerSection from "./components/CareerSection";
-import CertificationsSection from "./components/CertificationsSection";
-import ContactMeSection from "./components/ContactMeSection";
-import Footer from "./components/Footer";
-import HeroSection from "./components/HeroSection";
-import NavigationMenu from "./components/NavigationMenu";
-import PdfSplitterModal from "./components/PdfSplitterModal";
-import ProjectsSection from "./components/ProjectsSection";
-import ToolkitSection from "./components/ToolkitSection";
+import AboutMeSection from "./components/AboutMeSection/AboutMeSection";
+import CareerSection from "./components/CareerSection/CareerSection";
+import CertificationsSection from "./components/CertificationsSection/CertificationsSection";
+import ContactMeSection from "./components/ContactMeSection/ContactMeSection";
+import Footer from "./components/Footer/Footer";
+import HeroSection from "./components/HeroSection/HeroSection";
+import NavigationMenu from "./components/NavigationMenu/NavigationMenu";
+import PdfSplitterModal from "./components/PdfSplitterModal/PdfSplitterModal";
+import ProjectsSection from "./components/ProjectsSection/ProjectsSection";
+import ToolkitSection from "./components/ToolkitSection/ToolkitSection";
 
 
 function App() {
