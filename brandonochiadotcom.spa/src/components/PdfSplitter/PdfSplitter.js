@@ -1,8 +1,9 @@
-
+import { useState } from 'react';
 import styles from './PdfSplitter.module.css';
 
 // This is the presentational componennt.
 function PdfSplitter({ selectedOption, fileRef, inputRangeOrInterval, selectChangeHandler, inputChangeHandler, submitToApiHandler, inProgress }) {
+    const [fileName, setFileName] = useState('');
 
     let inputLabelText;
     let inputPlaceholderText;
@@ -47,7 +48,20 @@ function PdfSplitter({ selectedOption, fileRef, inputRangeOrInterval, selectChan
             <div className={styles.formStyle}>
                 <div className={styles.field}>
                     <label className={styles.label} htmlFor="pdf-file">PDF file</label>
-                    <input className="form-control" id="pdf-file" type="file" accept="application/pdf" ref={fileRef} />
+                    <div className={styles.filePicker}>
+                        <input
+                            className={styles.fileInput}
+                            id="pdf-file"
+                            type="file"
+                            accept="application/pdf"
+                            ref={fileRef}
+                            onChange={(event) => setFileName(event.target.files[0]?.name || '')}
+                        />
+                        <label className={styles.fileButton} htmlFor="pdf-file">Choose File</label>
+                        <span className={styles.fileName} aria-live="polite">
+                            {fileName || 'No file chosen'}
+                        </span>
+                    </div>
                 </div>
                 <div className={styles.field}>
                     <label className={styles.label} htmlFor="split-type">Split type</label>

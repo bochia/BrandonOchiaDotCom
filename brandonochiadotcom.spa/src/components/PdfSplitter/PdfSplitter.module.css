@@ -92,15 +92,16 @@
     font-weight: 600;
 }
 
-.formStyle input,
+.formStyle input:not(.fileInput),
 .formStyle select {
     min-height: 44px;
     border-color: #454750;
     background-color: #252529;
     color: #f4f4f6;
+    color-scheme: dark;
 }
 
-.formStyle input:focus,
+.formStyle input:not(.fileInput):focus,
 .formStyle select:focus {
     border-color: #43b9f5;
     box-shadow: 0 0 0 .2rem rgba(67, 185, 245, .18);
@@ -115,25 +116,62 @@
     background: #252529;
 }
 
-.formStyle input[type="file"]::file-selector-button {
-    margin: -1px 12px -1px -1px;
+.filePicker {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    overflow: hidden;
+    border: 1px solid #454750;
+    border-radius: 6px;
+    background: #252529;
+    color: #f4f4f6;
+}
+
+.filePicker:focus-within {
+    border-color: #43b9f5;
+    box-shadow: 0 0 0 .2rem rgba(67, 185, 245, .18);
+}
+
+.fileInput {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.fileButton {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    align-self: stretch;
+    margin: 4px 12px 4px 4px;
     padding: 10px 14px;
     border: 0;
-    border-right: 1px solid #454750;
-    border-radius: 6px 0 0 6px;
+    border-radius: 6px;
     background: #343840;
     color: #f4f4f6;
+    cursor: pointer;
     transition: background-color .18s, color .18s;
 }
 
-.formStyle input[type="file"]:hover::file-selector-button {
+.fileButton:hover {
     background: #43b9f5;
     color: #10212b;
 }
 
-.formStyle input[type="file"]:focus-visible {
+.fileInput:focus-visible + .fileButton {
     outline: 2px solid #43b9f5;
     outline-offset: 2px;
+}
+
+.fileName {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .splitButton {
