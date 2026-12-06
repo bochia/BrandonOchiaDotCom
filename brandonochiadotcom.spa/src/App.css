@@ -80,20 +80,7 @@ main { width: min(1240px, 86vw); margin: 0 auto; }
   .pdf-splitter-modal .modal-header { padding: 16px 18px; }
   .pdf-splitter-modal .modal-body { padding: 16px 18px 18px; }
 }
-.footer-contact { width: min(1304px,90vw); margin: 0 auto; padding: 38px 0 0; display: grid; grid-template-columns: 1.08fr 1fr; align-items: start; gap: 8%; }
-.footer-contact-intro h2 { margin: 0 0 14px; padding-bottom: .08em; font-size: clamp(34px,3.2vw,44px); font-weight: 700; line-height: 1.2; letter-spacing: -1px; }
-.footer-contact-intro p { max-width: 370px; margin: 0; color: #a4a4ad; font-size: 17px; line-height: 1.7; }
-.footer-social-icons { display: flex; gap: 10px; margin-top: 60px; }
-.footer-social-icons a { width: 58px; height: 58px; display: grid; place-items: center; border: 2px solid #252529; border-radius: 14px; color: #f4f4f6; font-size: 24px; transition: border-color .2s, color .2s; }
-.footer-social-icons a:hover { border-color: #43b9f5; color: #43b9f5; }
-.footer-social-icons a:focus-visible, .footer-nav a:focus-visible { outline: 2px solid #43b9f5; outline-offset: 3px; }
-.footer-contact-card { min-height: 277px; padding: 40px; border: 1px solid #303034; border-radius: 20px; }
-.footer-contact-card h3 { margin: 0 0 18px; font-size: 23px; }
-.footer-contact-card p { margin: 0 0 28px; color: #a4a4ad; font-size: 17px; line-height: 1.7; }
-.contact-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 14px 20px; border: 0; background: #43b9f5; color: #10212b; border-radius: 12px; font-weight: 600; cursor: pointer; }
-.contact-button:hover { background: #68c9fa; }
-.contact-button i { font-size: 18px; }
-.contact-button:focus-visible { outline: 2px solid #68c9fa; outline-offset: 3px; }
+.footer-nav a:focus-visible { outline: 2px solid #43b9f5; outline-offset: 3px; }
 .back-to-top { position: fixed; right: 28px; bottom: 24px; z-index: 10; width: 52px; height: 52px; border: 0; border-radius: 50%; background: #43b9f5; color: #10212b; font-size: 28px; box-shadow: 0 8px 22px rgba(0,0,0,.3); }
 .footer { width: min(1304px,90vw); margin: 0 auto; padding: 150px 0 30px; color: #777780; }
 .footer-content { display: grid; grid-template-columns: 1.15fr .85fr; align-items: start; gap: 8%; }
@@ -108,7 +95,7 @@ main { width: min(1240px, 86vw); margin: 0 auto; }
   main { width: min(92vw,900px); }
   .hero { gap: 5%; padding-left: 2%; padding-right: 2%; }
   .hero-photo-wrap { height: 520px; }
-  .footer-contact,.footer { width: min(92vw,900px); }
+  .footer { width: min(92vw,900px); }
 }
 /* Mobile Styles */
 @media (max-width: 720px) {
@@ -160,10 +147,6 @@ main { width: min(1240px, 86vw); margin: 0 auto; }
   .filter-button { padding: 10px 12px; font-size: 12px; }
   .notice { font-size: 13px; padding: 15px; }
   .back-to-top { right: 16px; bottom: 16px; width: 46px; height: 46px; }
-  .footer-contact { grid-template-columns: 1fr; gap: 35px; padding-top: 10px; }
-  .footer-contact-intro p { max-width: 460px; }
-  .footer-social-icons { margin-top: 32px; }
-  .footer-contact-card { min-height: 0; padding: 28px; }
   .footer { padding-top: 85px; }
   .footer-content { grid-template-columns: 1fr; gap: 45px; }
   .footer-content > h2 { font-size: clamp(42px,12vw,60px); }
