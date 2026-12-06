@@ -39,6 +39,15 @@ const career = [
   { company: "Lexx Technologies", roles: [{ title: "Software Development Engineer", dates: "Summer 2018" }]},
 ];
 
+const certificates = [
+  {
+    name: "SY0-701 CompTIA Security+",
+    issuer: "CompTIA",
+    validFrom: "November 25, 2025",
+    validUntil: "November 25, 2028",
+  },
+];
+
 const projects = [
   {
     name: "PDFTools.SplitMerge",
@@ -128,7 +137,7 @@ function App() {
 
   // Update the active section in nav menu based on scroll position.
   useEffect(() => {
-    const sectionIds = ["home", "about", "career", "toolkit", "projects", "contact"];
+    const sectionIds = ["home", "about", "career", "certificates", "toolkit", "projects", "contact"];
     const updateActiveSection = () => {
       // Use the area just below the fixed header to determine which section is current.
       const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 112;
@@ -213,6 +222,7 @@ function App() {
             { label: "Home", id: "home" },
             { label: "About", id: "about" },
             { label: "Career", id: "career" },
+            { label: "Certificates", id: "certificates" },
             // The navigation calls the toolkit section "Skills".
             { label: "Skills", id: "toolkit" },
             { label: "Projects", id: "projects" },
@@ -366,6 +376,37 @@ function App() {
           </div>
         </section>
 
+        <section id="certificates" className="content-panel certificates-section section-anchor">
+          <SectionHeading>
+            Certifications
+          </SectionHeading>
+          {certificates.length > 0 ? (
+            <div className="certificates-grid">
+              {certificates.map((certificate) => (
+                <article className="certificate-card" key={`${certificate.name}-${certificate.issuer}`}>
+                  <div className="certificate-icon" aria-hidden="true">
+                    <i className="bi bi-award" />
+                  </div>
+                  <div>
+                    <h3>{certificate.name}</h3>
+                    <p className="certificate-issuer">{certificate.issuer}</p>
+                    <p className="certificate-validity">
+                      Valid {certificate.validFrom} – {certificate.validUntil || "No expiration"}
+                    </p>
+                    {certificate.credentialUrl && (
+                      <a className="certificate-link" href={certificate.credentialUrl} target="_blank" rel="noreferrer">
+                        View credential <i className="bi bi-box-arrow-up-right" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="certificates-empty">Certificate details will be added soon.</p>
+          )}
+        </section>
+
       </main>
 
       <Modal
@@ -424,6 +465,7 @@ function App() {
               <a href="#home">Home</a>
               <a href="#about">About</a>
               <a href="#career">Career</a>
+              <a href="#certificates">Certificates</a>
               <a href="#projects">Projects</a>
               <a href="#toolkit">Skills</a>
               <a href="#contact">Contact Me</a>
