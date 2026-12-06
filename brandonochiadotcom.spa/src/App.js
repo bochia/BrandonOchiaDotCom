@@ -1,47 +1,22 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./App.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import Typed from "typed.js";
 import AboutMeSection from "./components/AboutMeSection";
 import CareerSection from "./components/CareerSection";
 import CertificationsSection from "./components/CertificationsSection";
 import ContactMeSection from "./components/ContactMeSection";
 import Footer from "./components/Footer";
+import HeroSection from "./components/HeroSection";
 import NavigationMenu from "./components/NavigationMenu";
 import PdfSplitterModal from "./components/PdfSplitterModal";
 import ProjectsSection from "./components/ProjectsSection";
 import ToolkitSection from "./components/ToolkitSection";
 
 
-const heroDescriptors = [
-  "Full-Stack Developer",
-  "Software Engineer",
-  "UW - Madison Graduate",
-  "Mechanical Engineering - Bachelor of Science Degree",
-  "Fisherman",
-  "Gamer",
-  "Devoted Cat Dad",
-];
-
 function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pdfSplitterOpen, setPdfSplitterOpen] = useState(false);
-  const typedTarget = useRef(null);
-
-  useEffect(() => {
-    const typed = new Typed(typedTarget.current, {
-      strings: heroDescriptors,
-      smartBackspace: true,
-      typeSpeed: 50,
-      backSpeed: 25,
-      backDelay: 1200,
-      loop: true,
-    });
-
-    return () => typed.destroy();
-  }, []);
-
   // Update the active section in nav menu based on scroll position.
   useEffect(() => {
     const sectionIds = ["home", "about", "career", "toolkit", "projects", "certifications", "contact"];
@@ -91,23 +66,7 @@ function App() {
       </header>
 
       <main>
-        {/* Home Section */}
-        <section id="home" className="hero section-anchor">
-          <div className="hero-copy">
-            <div className="status-line">
-              <span className="avatar-mini">BO</span>
-              <span className="status-dot" />
-              <span className="typed-descriptor" ref={typedTarget} />
-            </div>
-            <h1 className="gradient-text">Building Robust and Scalable Solutions for Dependable Outcomes</h1>
-            <button className="scroll-button" onClick={() => navigate("about")}>
-              Scroll down <span aria-hidden="true">↓</span>
-            </button>
-          </div>
-          <div className="hero-photo-wrap">
-            <img className="hero-photo" src="/images/olympicsBeachVBallPic.webp" alt="Portrait" />
-          </div>
-        </section>
+        <HeroSection onNavigate={navigate} />
 
         <AboutMeSection />
         <CareerSection />
