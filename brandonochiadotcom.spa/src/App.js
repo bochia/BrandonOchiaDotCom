@@ -41,8 +41,8 @@ const career = [
 
 const certificates = [
   {
-    name: "SY0-701 CompTIA Security+",
-    issuer: "CompTIA",
+    name: "CompTIA Security+",
+    code: "SY0-701",
     validFrom: "November 25, 2025",
     validUntil: "November 25, 2028",
   },
@@ -383,13 +383,13 @@ function App() {
           {certificates.length > 0 ? (
             <div className="certificates-grid">
               {certificates.map((certificate) => (
-                <article className="certificate-card" key={`${certificate.name}-${certificate.issuer}`}>
+                <article className="certificate-card" key={`${certificate.name}-${certificate.code}`}>
                   <div className="certificate-icon" aria-hidden="true">
                     <i className="bi bi-award" />
                   </div>
                   <div>
                     <h3>{certificate.name}</h3>
-                    <p className="certificate-issuer">{certificate.issuer}</p>
+                    <p className="certificate-code">Code: {certificate.code}</p>
                     <p className="certificate-validity">
                       Valid {certificate.validFrom} – {certificate.validUntil || "No expiration"}
                     </p>

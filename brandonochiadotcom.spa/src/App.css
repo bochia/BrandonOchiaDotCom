@@ -70,7 +70,7 @@ main { width: min(1240px, 86vw); margin: 0 auto; }
 .certificate-card { display: flex; gap: 16px; min-width: 0; padding: 20px; border: 1px solid #343943; border-radius: 15px; background: #19191c; }
 .certificate-icon { flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 13px; background: #203747; color: #48bdfb; font-size: 24px; }
 .certificate-card h3 { margin: 1px 0 7px; font-size: 18px; }
-.certificate-issuer, .certificate-validity { margin: 0 0 6px; color: #a5a5ae; line-height: 1.5; }
+.certificate-code, .certificate-validity { margin: 0 0 6px; color: #a5a5ae; line-height: 1.5; }
 .certificate-validity { font-size: 14px; }
 .certificate-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; color: #9fdcff; font-size: 14px; }
 .certificate-link:hover { color: #fff; }
