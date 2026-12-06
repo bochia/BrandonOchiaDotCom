@@ -1,0 +1,28 @@
+.toolkit-section { margin: 90px 0 100px; }
+.toolkit-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 35px; }
+.toolkit-intro .section-heading { max-width: 500px; }
+.toolkit-intro .section-heading h2 { margin-bottom: 18px; }
+.technology-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+.technology-card { min-height: 83px; padding: 12px; display: flex; align-items: center; gap: 14px; border: 2px solid #303034; border-radius: 17px; background: #19191c; transition: transform .2s,border-color .2s; }
+.technology-card:hover { transform: translateY(-3px); border-color: #43b9f5; }
+.technology-icon { width: 54px; height: 54px; flex: 0 0 54px; border-radius: 10px; background: #2a2a30; display: grid; place-items: center; padding: 10px; }
+.technology-icon svg, .technology-icon img { width: 100%; height: 100%; object-fit: contain; }
+.technology-card h3 { margin: 0 0 5px; font-size: 17px; font-weight: 500; }
+.technology-card p { margin: 0; color: #a3a3ad; font-size: 14px; }
+
+@media (max-width: 1050px) {
+  .technology-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .toolkit-intro { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 720px) {
+  .technology-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .technology-card { padding: 9px; gap: 9px; min-height: 76px; }
+  .technology-icon { width: 42px; height: 42px; flex-basis: 42px; padding: 7px; }
+  .technology-card h3 { font-size: 14px; }
+  .technology-card p { font-size: 11px; }
+}
+
+@media (max-width: 390px) {
+  .technology-grid { grid-template-columns: 1fr; }
+}
