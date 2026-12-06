@@ -1,0 +1,13 @@
+.timeline { margin: 30px 0 10px 8px; position: relative; }
+.timeline:before { content: ""; position: absolute; left: 22px; top: 35px; bottom: 45px; width: 2px; background: #3c3c43; }
+.timeline-item { display: grid; grid-template-columns: 64px 1fr; gap: 18px; position: relative; padding: 0 0 48px; }
+.timeline-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: #203747; border: 1px solid #26739c; color: #48bdfb; font-size: 23px; z-index: 1; }
+.timeline-content h3 { margin: 0 0 12px; font-size: 22px; }
+.role-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; color: #a5a5ae; font-size: 19px; }
+.role-line time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; color: #a7a7b0; }
+
+@media (max-width: 720px) {
+  .timeline-item { grid-template-columns: 54px 1fr; gap: 10px; }
+  .timeline-content h3 { font-size: 18px; }
+  .role-line { font-size: 16px; }
+}

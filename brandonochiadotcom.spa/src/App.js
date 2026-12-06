@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import "./App.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import Typed from "typed.js";
+import CareerSection from "./components/CareerSection";
 import CertificatesSection from "./components/CertificatesSection";
 import ContactMeSection from "./components/ContactMeSection";
 import Footer from "./components/Footer";
@@ -9,14 +10,6 @@ import PdfSplitterModal from "./components/PdfSplitterModal";
 import ProjectsSection from "./components/ProjectsSection";
 import ToolkitSection from "./components/ToolkitSection";
 
-
-const career = [
-  { company: "BAM Technologies", roles: [{ title: "Senior Full-Stack Software Engineer", dates: "April 2025 – Present" }] },
-  { company: "US Bank", roles: [{ title: "Full-Stack Software Engineer", dates: "Dec 2024 – April 2025" }]},
-  { company: "VML MAP", roles: [{ title: ".NET / Node.js Backend Developer", dates: "Feb 2022 – Nov 2024" }]},
-  { company: "Cybertrol Engineering", roles: [{ title: "Senior Software Engineer", dates: "Jan 2019 – Feb 2022" }]},
-  { company: "Lexx Technologies", roles: [{ title: "Software Development Engineer", dates: "Summer 2018" }]},
-];
 
 const heroDescriptors = [
   "Full-Stack Developer",
@@ -172,25 +165,7 @@ function App() {
           <span className="section-monogram" aria-hidden="true">BO</span>
         </section>
 
-        <section id="career" className="content-panel section-anchor">
-          <SectionHeading>Career History</SectionHeading>
-          <div className="timeline">
-            {career.map((job) => (
-              <article className="timeline-item" key={job.company}>
-                <div className="timeline-icon" aria-hidden="true">▣</div>
-                <div className="timeline-content">
-                  <h3>{job.company}</h3>
-                  {job.roles.map((role) => (
-                    <p className="role-line" key={`${role.title}-${role.dates}`}>
-                      <span>{role.title}</span><time>{role.dates}</time>
-                    </p>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-          <span className="section-monogram" aria-hidden="true">BO</span>
-        </section>
+        <CareerSection />
 
         <ToolkitSection />
         <ProjectsSection onOpenPdfSplitter={() => setPdfSplitterOpen(true)} />
