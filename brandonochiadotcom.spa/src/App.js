@@ -1,14 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Modal, ModalHeader, ModalBody } from "reactstrap";
 import "./App.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import Typed from "typed.js";
 import CertificatesSection from "./components/CertificatesSection";
 import ContactMeSection from "./components/ContactMeSection";
 import Footer from "./components/Footer";
+import PdfSplitterModal from "./components/PdfSplitterModal";
 import ProjectsSection from "./components/ProjectsSection";
 import ToolkitSection from "./components/ToolkitSection";
-import PdfSplitterContainer from "./pages/pdfSplitter/PdfSplitterContainer";
 
 
 const career = [
@@ -199,25 +198,10 @@ function App() {
 
       </main>
 
-      <Modal
+      <PdfSplitterModal
         isOpen={pdfSplitterOpen}
-        toggle={() => setPdfSplitterOpen(false)}
-        centered
-        size="lg"
-        contentClassName="pdf-splitter-modal"
-        scrollable
-        aria-labelledby="pdf-splitter-modal-title"
-      >
-        <ModalHeader
-          id="pdf-splitter-modal-title"
-          toggle={() => setPdfSplitterOpen(false)}
-        >
-          PDFTools.SplitMerge
-        </ModalHeader>
-        <ModalBody>
-          <PdfSplitterContainer />
-        </ModalBody>
-      </Modal>
+        onClose={() => setPdfSplitterOpen(false)}
+      />
 
       <ContactMeSection />
 
