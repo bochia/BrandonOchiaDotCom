@@ -67,7 +67,6 @@ function App() {
 
       <main>
         <HeroSection onNavigate={navigate} />
-
         <AboutMeSection />
         <CareerSection />
         <ToolkitSection />
