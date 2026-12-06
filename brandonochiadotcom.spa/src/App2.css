@@ -120,8 +120,10 @@ main { width: min(1240px, 86vw); margin: 0 auto; }
 .footer-contact-card { min-height: 277px; padding: 40px; border: 1px solid #303034; border-radius: 20px; }
 .footer-contact-card h3 { margin: 0 0 18px; font-size: 23px; }
 .footer-contact-card p { margin: 0 0 28px; color: #a4a4ad; font-size: 17px; line-height: 1.7; }
-.contact-button { display: inline-flex; align-items: center; justify-content: center; padding: 14px 20px; background: #43b9f5; color: #10212b; border-radius: 12px; font-weight: 600; }
+.contact-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 14px 20px; border: 0; background: #43b9f5; color: #10212b; border-radius: 12px; font-weight: 600; cursor: pointer; }
 .contact-button:hover { background: #68c9fa; }
+.contact-button i { font-size: 18px; }
+.contact-button:focus-visible { outline: 2px solid #68c9fa; outline-offset: 3px; }
 .back-to-top { position: fixed; right: 28px; bottom: 24px; z-index: 10; width: 52px; height: 52px; border: 0; border-radius: 50%; background: #43b9f5; color: #10212b; font-size: 28px; box-shadow: 0 8px 22px rgba(0,0,0,.3); }
 .footer { width: min(1304px,90vw); margin: 0 auto; padding: 150px 0 30px; color: #777780; }
 .footer-content { display: grid; grid-template-columns: 1.15fr .85fr; align-items: start; gap: 8%; }

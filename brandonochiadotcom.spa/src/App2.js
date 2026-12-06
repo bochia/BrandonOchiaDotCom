@@ -94,6 +94,7 @@ function App2() {
   const [pdfSplitterOpen, setPdfSplitterOpen] = useState(false);
   const [techFilter, setTechFilter] = useState("All");
   const [projectFilter, setProjectFilter] = useState("All");
+  const [emailCopied, setEmailCopied] = useState(false);
   const typedTarget = useRef(null);
 
   useEffect(() => {
@@ -151,6 +152,30 @@ function App2() {
     setActiveSection(id);
     setMobileMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const copyEmailAddress = async () => {
+    const emailAddress = "brandon.ochia@gmail.com";
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(emailAddress);
+      } else {
+        const textArea = document.createElement("textarea");
+        textArea.value = emailAddress;
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+      }
+
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      setEmailCopied(false);
+    }
   };
 
   return (
@@ -366,7 +391,10 @@ function App2() {
         <div className="footer-contact-card">
           <h3 className="gradient-text">Get in touch</h3>
           <p>Prefer email? Reach out directly—let's build something meaningful.</p>
-          <a className="contact-button" href="mailto:hello@pritamshyam.com">Email Me</a>
+          <button className="contact-button" type="button" onClick={copyEmailAddress} aria-live="polite">
+            <i className={emailCopied ? "bi bi-check2" : "bi bi-copy"} aria-hidden="true" />
+            <span>{emailCopied ? "Email address copied" : "Copy email address"}</span>
+          </button>
         </div>
       </section>
 
