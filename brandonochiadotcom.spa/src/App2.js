@@ -64,10 +64,26 @@ const projects = [
     isPrivate: true,
     tags: ["Chrome", "Javascript", "Extension", "Productivity"],
   },
+  {
+    name: "Astronaut Career Tracking System (ACTS)",
+    category: "C#/.NET",
+    description: "ACTS is used as a tool to maintain a record of all the People that have served as Astronauts. When serving as an Astronaut, your Job (Duty) is tracked by your Rank, Title and the Start and End Dates of the Duty.",
+    image: "/images/astronaut.jpg",
+    link: "https://github.com/bochia/Stargate",
+    tags: ["C#", ".NET", "Backend", "API"],
+  },
+  {
+    name: "Character Code Replacer",
+    category: "C#/.NET",
+    description: "Opens any text based file and replaces all occurrences of a character with its associated character code. Character x Character code pairs are specified in a csv file.",
+    image: "/images/htmlClipArt.png",
+    link: "https://github.com/bochia/TextFileCharacterCodeReplacer",
+    tags: ["C#", ".NET", "Console", "HTML", "Text Processing"],
+  },
 ];
 
 const filters = ["All", "Frontend", "Backend", "Cloud & DevOps", "Databases", "AI"];
-const projectFilters = ["All", "C#/.NET", "Python", "Cloud", "Javascript"];
+const projectFilters = ["All", "C#/.NET", "Python", "Javascript"];
 const heroDescriptors = [
   "Full-Stack Developer",
   "Software Engineer",
