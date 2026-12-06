@@ -7,6 +7,7 @@ import CareerSection from "./components/CareerSection";
 import CertificationsSection from "./components/CertificationsSection";
 import ContactMeSection from "./components/ContactMeSection";
 import Footer from "./components/Footer";
+import NavigationMenu from "./components/NavigationMenu";
 import PdfSplitterModal from "./components/PdfSplitterModal";
 import ProjectsSection from "./components/ProjectsSection";
 import ToolkitSection from "./components/ToolkitSection";
@@ -81,37 +82,12 @@ function App() {
     <div className="portfolio">
       <header className="site-header">
         <a className="brand" href="#home" onClick={() => navigate("home")}>BO</a>
-        <button
-          className="mobile-menu-toggle"
-          type="button"
-          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileMenuOpen}
-          aria-controls="main-navigation"
-          onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
-        >
-          <i className={`bi ${mobileMenuOpen ? "bi-x-lg" : "bi-list"}`} aria-hidden="true" />
-        </button>
-        <nav id="main-navigation" className={`nav-pill${mobileMenuOpen ? " open" : ""}`} aria-label="Main navigation">
-          {[
-            { label: "Home", id: "home" },
-            { label: "About", id: "about" },
-            { label: "Career", id: "career" },
-            { label: "Skills", id: "toolkit" },
-            { label: "Projects", id: "projects" },
-            { label: "Certifications", id: "certifications" },
-            { label: "Contact", id: "contact" },
-          ].map(({ label, id }) => {
-            return (
-              <button
-                key={id}
-                className={activeSection === id ? "nav-link active" : "nav-link"}
-                onClick={() => navigate(id)}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </nav>
+        <NavigationMenu
+          activeSection={activeSection}
+          isOpen={mobileMenuOpen}
+          onToggle={() => setMobileMenuOpen((isOpen) => !isOpen)}
+          onNavigate={navigate}
+        />
       </header>
 
       <main>
