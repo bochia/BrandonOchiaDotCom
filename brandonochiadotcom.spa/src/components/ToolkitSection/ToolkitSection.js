@@ -7,6 +7,7 @@ const technologies = [
   { name: ".NET", icon: "net", type: "Backend", detail: "Web Framework" },
   { name: "Node.js", icon: "nodejs", type: "Backend", detail: "JavaScript Runtime" },
   { name: "ExpressJS", icon: "expressjs", type: "Backend", detail: "Nodes.js Framework" },
+  { name: "TypeScript", icon: "typescript", type: "Backend", detail: "JavaScript Superset" },
   { name: "Python", icon: "python", type: "Backend", detail: "Programming Language" },
   { name: "VB.NET", icon: "visualbasic", type: "Backend", detail: "Programming Language" },
   { name: "Angular", icon: "angular", type: "Frontend", detail: "Web Framework" },
@@ -30,9 +31,14 @@ const filters = ["All", "Frontend", "Backend", "Cloud & DevOps", "Databases", "A
 
 function ToolkitSection() {
   const [techFilter, setTechFilter] = useState("All");
-  const visibleTechnologies = techFilter === "All"
+  const filteredTechnologies = techFilter === "All"
     ? technologies
     : technologies.filter((item) => item.type === techFilter);
+  // Deduplicate after filtering so a technology can still appear multiple categories 
+  // but not multiple times within the same category.
+  const visibleTechnologies = filteredTechnologies.filter((technology, index) =>
+    filteredTechnologies.findIndex((item) => item.name === technology.name) === index
+  );
 
   return (
     <section id="toolkit" className="toolkit-section section-anchor">
