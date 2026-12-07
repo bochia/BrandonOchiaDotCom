@@ -5,7 +5,7 @@ const career = [
   { company: "US Bank", location: "Minneapolis, MN", roles: [{ title: "Full-Stack Software Engineer", dates: "Dec 2024 – April 2025" }] },
   { company: "VML MAP", location: "Madrid, Spain", roles: [{ title: ".NET / Node.js Backend Developer", dates: "Feb 2022 – Nov 2024" }] },
   { company: "Cybertrol Engineering", location: "Minneapolis, MN", roles: [{ title: "Senior Software Engineer", dates: "Jan 2019 – Feb 2022" }] },
-  { company: "Lexx Technologies", location: "Melbourne, Australia", roles: [{ title: "Software Development Intern", dates: "Summer 2018" }] },
+  { company: "Lexx Technologies", startup: true, location: "Melbourne, Australia", roles: [{ title: "Software Development Intern", dates: "Summer 2018" }] },
   { company: "The Toro Company", location: "Minneapolis, MN", roles: [{ title: "Quality Engineering Intern", dates: "Summer 2017" }] },
 ];
 
@@ -20,7 +20,15 @@ function CareerSection() {
           <article className="timeline-item" key={job.company}>
             <div className="timeline-icon" aria-hidden="true">▣</div>
             <div className="timeline-content">
-              <h3>{job.company}</h3>
+              <h3>
+                {job.company}
+                {job.startup && (
+                  <span className="career-accent">
+                    <i className="bi bi-rocket-takeoff" aria-hidden="true" />
+                    Startup
+                  </span>
+                )}
+              </h3>
               {job.location && (
                 <p className="career-location">
                   <i className="bi bi-geo-alt" aria-hidden="true" />
