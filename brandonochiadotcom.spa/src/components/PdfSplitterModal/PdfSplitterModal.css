@@ -1,7 +1,7 @@
-.pdf-splitter-modal { border: 2px solid #286b89; border-radius: 18px; background: #202023; color: #f4f4f6; box-shadow: 0 0 14px rgba(67,185,245,.07), 0 24px 70px rgba(0,0,0,.45); }
-.pdf-splitter-modal .modal-header { padding: 18px 22px; border-bottom-color: #343439; }
-.pdf-splitter-modal .modal-title { color: #f4f4f6; font-size: 19px; font-weight: 650; }
-.pdf-splitter-modal .btn-close { filter: invert(1) grayscale(100%); }
+.pdf-splitter-modal { border: 2px solid var(--accent-border); border-radius: 18px; background: var(--surface); color: var(--text-primary); box-shadow: 0 0 14px rgba(67,185,245,.07), 0 24px 70px rgba(var(--shadow-rgb),.45); }
+.pdf-splitter-modal .modal-header { padding: 18px 22px; border-bottom-color: var(--border); }
+.pdf-splitter-modal .modal-title { color: var(--text-primary); font-size: 19px; font-weight: 650; }
+.pdf-splitter-modal .btn-close { filter: var(--modal-close-filter); }
 .pdf-splitter-modal .modal-body { max-height: calc(100vh - 180px); padding: 20px 22px 22px; }
 
 @media (max-width: 720px) {

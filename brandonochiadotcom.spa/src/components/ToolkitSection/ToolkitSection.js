@@ -29,7 +29,7 @@ const technologies = [
 
 const filters = ["All", "Frontend", "Backend", "Cloud & DevOps", "Databases", "AI"];
 
-function ToolkitSection() {
+function ToolkitSection({ theme }) {
   const [techFilter, setTechFilter] = useState("All");
   const filteredTechnologies = techFilter === "All"
     ? technologies
@@ -63,7 +63,7 @@ function ToolkitSection() {
       <div className="technology-grid">
         {visibleTechnologies.map((tech) => (
           <article className="technology-card" key={tech.name}>
-            <div className="technology-icon"><StackIcon name={tech.icon} variant="dark" /></div>
+            <div className="technology-icon"><StackIcon name={tech.icon} variant={theme} /></div>
             <div><h3>{tech.name}</h3><p>{tech.detail}</p></div>
           </article>
         ))}
