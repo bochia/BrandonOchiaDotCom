@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import "./App.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import AboutMeSection from "./components/AboutMeSection/AboutMeSection";
@@ -14,9 +14,19 @@ import ToolkitSection from "./components/ToolkitSection/ToolkitSection";
 
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    return savedTheme === "light" ? "light" : "dark";
+  });
   const [activeSection, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pdfSplitterOpen, setPdfSplitterOpen] = useState(false);
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
   // Update the active section in nav menu based on scroll position.
   useEffect(() => {
     const sectionIds = ["home", "about", "career", "toolkit", "projects", "certifications", "contact"];
@@ -54,7 +64,7 @@ function App() {
   };
 
   return (
-    <div className="portfolio">
+    <div className="portfolio" data-theme={theme}>
       <header className="site-header">
         <a className="brand" href="#home" onClick={() => navigate("home")}>BO</a>
         <NavigationMenu
@@ -63,13 +73,23 @@ function App() {
           onToggle={() => setMobileMenuOpen((isOpen) => !isOpen)}
           onNavigate={navigate}
         />
+        <button
+          className="theme-toggle"
+          type="button"
+          aria-label="Toggle light and dark theme"
+          aria-pressed={theme === "light"}
+          title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          onClick={() => setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark")}
+        >
+          <i className={`bi ${theme === "dark" ? "bi-sun" : "bi-moon-stars"}`} aria-hidden="true" />
+        </button>
       </header>
 
       <main>
         <HeroSection onNavigate={navigate} />
         <AboutMeSection />
         <CareerSection />
-        <ToolkitSection />
+        <ToolkitSection theme={theme} />
         <ProjectsSection onOpenPdfSplitter={() => setPdfSplitterOpen(true)} />
         <CertificationsSection />
 

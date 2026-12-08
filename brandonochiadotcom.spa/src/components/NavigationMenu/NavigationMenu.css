@@ -1,20 +1,33 @@
 .mobile-menu-toggle { display: none; }
 .nav-pill {
   display: flex; align-items: center; gap: 3px; padding: 7px;
-  background: #2b2b2e; border: 1px solid #38383c; border-radius: 19px;
-  box-shadow: 0 8px 25px rgba(0,0,0,.16);
+  background: var(--nav-bg); border: 1px solid var(--border-strong); border-radius: 19px;
+  box-shadow: 0 8px 25px rgba(var(--shadow-rgb),.16);
 }
-.nav-link { border: 0; color: #b9b9be; background: transparent; padding: 12px 18px; border-radius: 11px; font-size: 14px; }
-.nav-link:hover { color: white; }
-.nav-link.active { color: #222226; background: #f6f6f7; }
+.nav-link { border: 0; color: var(--nav-text); background: transparent; padding: 12px 18px; border-radius: 11px; font-size: 14px; }
+.nav-link:hover { color: var(--nav-hover); }
+.nav-link.active { color: var(--nav-active-text); background: var(--nav-active-bg); }
+.theme-toggle {
+  position: absolute; right: max(6.7vw, 28px); display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 1px solid var(--border-strong);
+  border-radius: 12px; background: var(--nav-bg); color: var(--nav-text);
+  font-size: 20px; transition: background-color .2s, color .2s, border-color .2s;
+}
+.theme-toggle:hover { background: var(--control-hover); color: var(--nav-hover); }
+.theme-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+@media (min-width: 721px) and (max-width: 1050px) {
+  .nav-link { padding: 10px 11px; }
+}
 
 @media (max-width: 720px) {
   .mobile-menu-toggle {
     display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
-    border: 1px solid #38383c; border-radius: 12px; background: #2b2b2e; color: #f4f4f6;
+    border: 1px solid var(--border-strong); border-radius: 12px; background: var(--nav-bg); color: var(--text-primary);
     font-size: 24px;
   }
-  .mobile-menu-toggle:focus-visible { outline: 2px solid #43b9f5; outline-offset: 3px; }
+  .mobile-menu-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .theme-toggle { right: 68px; }
   .nav-pill {
     display: none; position: absolute; top: calc(100% + 8px); right: 14px;
     width: min(240px,calc(100vw - 28px)); max-width: none; flex-direction: column; align-items: stretch;

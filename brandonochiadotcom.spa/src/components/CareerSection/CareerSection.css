@@ -1,13 +1,13 @@
 .timeline { margin: 30px 0 10px 8px; position: relative; }
-.timeline:before { content: ""; position: absolute; left: 22px; top: 35px; bottom: 45px; width: 2px; background: #3c3c43; }
+.timeline:before { content: ""; position: absolute; left: 22px; top: 35px; bottom: 45px; width: 2px; background: var(--border-strong); }
 .timeline-item { display: grid; grid-template-columns: 64px 1fr; gap: 18px; position: relative; padding: 0 0 48px; }
-.timeline-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: #203747; border: 1px solid #26739c; color: #48bdfb; font-size: 23px; z-index: 1; }
+.timeline-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: var(--accent-surface-raised); border: 1px solid var(--accent-border); color: var(--accent-text); font-size: 23px; z-index: 1; }
 .timeline-content h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; font-size: 22px; }
-.career-accent { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid rgba(72, 189, 251, 0.5); border-radius: 999px; background: rgba(72, 189, 251, 0.12); color: #48bdfb; font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.career-accent { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--accent-border); border-radius: 999px; background: var(--accent-surface); color: var(--accent-text); font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .career-accent i { font-size: 13px; }
-.career-location { display: flex; align-items: center; gap: 6px; margin: -4px 0 14px; color: #a5a5ae; font-size: 14px; }
-.role-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; color: #a5a5ae; font-size: 19px; }
-.role-line time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; color: #a7a7b0; }
+.career-location { display: flex; align-items: center; gap: 6px; margin: -4px 0 14px; color: var(--text-secondary); font-size: 14px; }
+.role-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; color: var(--text-secondary); font-size: 19px; }
+.role-line time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; color: var(--text-secondary); }
 
 @media (max-width: 720px) {
   .timeline-item { grid-template-columns: 54px 1fr; gap: 10px; }
