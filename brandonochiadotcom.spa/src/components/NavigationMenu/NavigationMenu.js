@@ -6,7 +6,7 @@ const navigationItems = [
   { label: "Career", id: "career" },
   { label: "Skills", id: "toolkit" },
   { label: "Projects", id: "projects" },
-  { label: "Certifications", id: "certifications" },
+  { label: "Certs", id: "certifications" },
   { label: "Contact", id: "contact" },
 ];
 
