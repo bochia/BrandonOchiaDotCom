@@ -37,9 +37,17 @@ function HeroSection({ onNavigate }) {
           <span className="typed-descriptor" ref={typedTarget} />
         </div>
         <h1 className="gradient-text">Building Robust and Scalable Solutions for Dependable Outcomes</h1>
-        <button className="scroll-button" type="button" onClick={() => onNavigate("about")}>
-          Scroll down <span aria-hidden="true">↓</span>
-        </button>
+        <div className="hero-actions">
+          <button className="explore-work-button" type="button" onClick={() => onNavigate("projects")}>
+            Explore Work
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </button>
+          <button className="scroll-button" type="button" onClick={() => onNavigate("about")}>
+            Scroll down <i className="bi bi-arrow-down" aria-hidden="true" />
+          </button>
+        </div>
       </div>
       <div className="hero-photo-wrap">
         <img className="hero-photo" src="/images/olympicsBeachVBallPic.webp" alt="Portrait" />
